@@ -72,19 +72,15 @@ export default function HowIBuildPage() {
 
       <ol className={wrap}>
         {PRACTICES.map((p, i) => (
-          <li key={p.rule} className="grid gap-3 border-t border-line py-8 last:border-b md:grid-cols-12 md:gap-10">
-            <span className="display text-5xl text-orange tabular-nums md:col-span-3">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <div className="md:col-span-9">
-              <p className="text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight font-semibold tracking-[-0.035em]">
-                {p.rule}
-              </p>
-              <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-[var(--text-secondary)]">{p.detail}</p>
-              <p className="label mt-4 flex flex-wrap gap-x-4 gap-y-2 text-soft">
+          <li key={p.rule} className="grid gap-4 border-t-2 border-ink py-8 md:grid-cols-12 md:gap-8 md:py-12">
+            <span className="display text-5xl md:col-span-2 md:text-7xl">{i + 1}</span>
+            <p className="tight text-[clamp(1.75rem,3.4vw,3.25rem)] text-balance md:col-span-5">{p.rule}</p>
+            <div className="md:col-span-5">
+              <p className="max-w-[56ch] text-lg leading-relaxed">{p.detail}</p>
+              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
                 <span>In use:</span>
                 {p.where.map((w) => (
-                  <Link key={w.href} href={w.href} className="text-ink underline underline-offset-4 hover:text-orange">
+                  <Link key={w.href} href={w.href} className="link">
                     {w.label}
                   </Link>
                 ))}
@@ -93,7 +89,6 @@ export default function HowIBuildPage() {
           </li>
         ))}
       </ol>
-
     </PageShell>
   );
 }

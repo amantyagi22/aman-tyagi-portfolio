@@ -1,286 +1,178 @@
 @import "tailwindcss";
 
-/* Swiss editorial: warm paper, near-black ink, one orange. The palette is
-   fixed (no dark mode): the black and orange blocks are the contrast. */
+/* The page is a status light: --ground is sky while the system is healthy,
+   yellow while it strains, red while it is down. lib/system.ts sets
+   data-health on <html>. Ink reads on all three. */
+@property --ground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b9d4ff;
+}
 :root {
-  --paper: #f4f2ee;
-  --ink: #161513;
-  --orange: #ec5a24;
-
-  /* names the older components (resume, diagram) still read */
-  --bg: var(--paper);
-  --bg-elev: #ebe8e2;
-  --foreground: var(--ink);
-  --text-secondary: #3d3b37;
-  --text-tertiary: #5c5953;
-  --muted: #5c5953;
-  --border: #d9d5cd;
-  --border-strong: #a9a49a;
-  --ember: var(--orange);
-
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ground: #b9d4ff;
+  --ink: #2b0710;
+  transition: --ground 500ms ease-out;
+}
+:root[data-health="strain"] {
+  --ground: #ffd23f;
+}
+:root[data-health="down"] {
+  --ground: #ff5b45;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
+  --color-ground: var(--ground);
   --color-ink: var(--ink);
-  --color-orange: var(--orange);
-  --color-line: var(--border);
-  --color-soft: var(--text-tertiary);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-archivo);
 }
 
-html,
-body {
-  overflow-x: clip;
+html {
+  --panel: var(--ground);
+  scroll-padding-top: 3.375rem;
 }
-
 body {
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
 }
-
 ::selection {
-  background: var(--orange);
-  color: var(--paper);
+  background: var(--ink);
+  color: var(--ground);
 }
-
-/* In the components layer so a utility (leading-*, text-*) can still
-   override them where one element needs to. */
-@layer components {
-  /* the light under a tilted card follows the cursor */
-  .tilt {
-    position: relative;
-    border-radius: 2rem;
-    transition: transform 500ms var(--ease-out);
-    will-change: transform;
-  }
-  .tilt::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-      28rem circle at var(--px, 50%) var(--py, 50%),
-      rgb(255 255 255 / 0.14),
-      transparent 60%
-    );
-    opacity: 0;
-    transition: opacity 300ms ease;
-  }
-  .tilt:hover::after {
-    opacity: 1;
-  }
-
-  /* the display face: Geist pulled tight until it reads as a grotesk */
-  .display {
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 0.9;
-  }
-
-  /* small text: same family as everything else, sized to read at a glance */
-  .label {
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-  }
-}
-
-:is(a, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--orange);
+:focus-visible {
+  outline: 3px solid currentColor;
   outline-offset: 3px;
 }
-
-/* press feedback on anything pill shaped */
-.press {
-  transition:
-    transform 160ms var(--ease-out),
-    background-color 160ms ease,
-    color 160ms ease,
-    border-color 160ms ease;
-}
-.press:active {
-  transform: scale(0.97);
-}
-
-/* the nav's glass: what scrolls under it stays visible, blurred and a little
-   richer, with a lit top edge and a soft inner rim like a lens */
-.glass {
-  background: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.75),
-    rgb(255 255 255 / 0.4)
-  );
-  backdrop-filter: blur(16px) saturate(1.8);
-  box-shadow:
-    inset 0 1.5px 0 rgb(255 255 255),
-    inset 0 -1px 1px rgb(22 21 19 / 0.06),
-    0 0 0 1px rgb(22 21 19 / 0.09),
-    0 2px 4px -1px rgb(22 21 19 / 0.08),
-    0 14px 36px -14px rgb(22 21 19 / 0.35);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glass {
-    background: rgb(255 255 255 / 0.95);
-    backdrop-filter: none;
-  }
-}
-
-/* the arrow in a circle turns to point where the link goes on hover */
-.arrow {
-  transition: transform 200ms var(--ease-out);
-}
-:is(a, summary):hover .arrow {
-  transform: rotate(45deg);
-}
-
-/* first paint only: content rises in once. Visible without JS, and the
-   fill mode keeps it hidden only during its own delay. */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-.rise {
-  animation: rise 700ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
-}
-
-/* cards rise in once they are well into view, staggered by --i. JS arms
-   only the ones below the fold, so without JS everything just shows. */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-}
-.reveal[data-armed] {
-  opacity: 0;
-}
-.reveal[data-armed][data-in] {
-  opacity: 1;
-  animation: reveal 800ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 90ms);
-}
-
-/* numbers roll in a character at a time. CSS plays it on first paint, just
-   after the hero rises, so numbers on screen at load roll without JS. Ones
-   below the fold get re-armed by JS and replay when scrolled to. */
-@keyframes roll {
-  from {
-    opacity: 0;
-    filter: blur(4px);
-    transform: translateY(0.25em);
-  }
-}
-.roll > span:not(.sr-only) {
-  display: inline-block;
-  animation: roll 600ms var(--ease-out) both;
-  animation-delay: calc(400ms + var(--i) * 70ms);
-}
-.roll[data-armed] > span:not(.sr-only) {
-  animation: none;
-  opacity: 0;
-}
-.roll[data-armed][data-in] > span:not(.sr-only) {
-  opacity: 1;
-  animation: roll 600ms var(--ease-out) both;
-  animation-delay: calc(var(--i) * 70ms);
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 160s linear infinite;
-}
-
-@keyframes breathe {
-  50% {
-    opacity: 0.35;
-  }
-}
-.breathe {
-  animation: breathe 2.4s ease-in-out infinite;
-}
-
-/* details rows: the native marker goes, the plus turns into a cross */
 summary {
-  list-style: none;
   cursor: pointer;
+  list-style: none;
 }
 summary::-webkit-details-marker {
   display: none;
 }
+
+@layer components {
+  /* A surface sets its own ground and ink; everything on it follows */
+  .on-ink {
+    --panel: var(--ink);
+    background: var(--ink);
+    color: var(--ground);
+  }
+  .on-white {
+    --panel: #fff;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  /* One family, Archivo, from 62% to 125% wide */
+  .display {
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+  .tight {
+    font-weight: 700;
+    font-stretch: 75%;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    border: 2px solid currentColor;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: left;
+  }
+  .btn:hover,
+  .btn[aria-pressed="true"],
+  .btn-solid {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ground);
+  }
+  .on-ink .btn:hover,
+  .on-ink .btn-solid {
+    background: var(--ground);
+    border-color: var(--ground);
+    color: var(--ink);
+  }
+  .btn-solid:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .btn:active {
+    transform: translateY(2px);
+  }
+  .btn:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}
+
 .plus {
-  transition: transform 200ms var(--ease-out);
+  transition: transform 200ms ease-out;
 }
 details[open] .plus {
   transform: rotate(45deg);
-}
-/* the body slides open to its real height and fades in, where the browser
-   can animate to auto (Chromium); elsewhere it just opens */
-:root {
-  interpolate-size: allow-keywords;
-}
-details::details-content {
-  block-size: 0;
-  opacity: 0;
-  overflow-y: clip;
-  transition:
-    block-size 500ms var(--ease-out),
-    opacity 400ms ease,
-    content-visibility 500ms allow-discrete;
-}
-details[open]::details-content {
-  block-size: auto;
-  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-}
-
-:target,
-section[id] {
-  scroll-margin-top: 6rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+  /* section headings stretch from condensed to wide as they scroll in */
+  @supports (animation-timeline: view()) {
+    .stretch {
+      animation: stretch linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes stretch {
+      from {
+        font-stretch: 62%;
+      }
+    }
   }
 }
 
-@page {
-  margin: 14mm;
+/* The latency race runs in real time: the durations are the content */
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 @media print {
-  /* rem-based sizes all shrink with this, so the resume fits fewer pages */
-  html {
-    font-size: 11px;
+  @page {
+    margin: 14mm;
+  }
+  :root {
+    --ground: #fff !important;
+    transition: none;
   }
   .no-print {
     display: none !important;
   }
-  :root {
-    --bg: #fff;
-    --paper: #fff;
-    --foreground: #000;
-    --text-secondary: #333;
-    --muted: #444;
-    --border: rgba(0, 0, 0, 0.15);
+  html {
+    font-size: 12px;
+  }
+  /* tight or kerned spaces vanish when a parser extracts the PDF's text,
+     which turns "Teal India" into "TealIndia" */
+  * {
+    letter-spacing: 0 !important;
+    font-kerning: none !important;
   }
 }

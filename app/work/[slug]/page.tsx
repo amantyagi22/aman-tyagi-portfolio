@@ -5,7 +5,6 @@ import {
   PageHeader,
   PageShell,
   Pill,
-  Tags,
   TextSection,
   wrap,
 } from "@/components/Page";
@@ -40,11 +39,11 @@ export default async function ProjectPage({
         title={p.title}
         lede={p.summary}
       >
-        <p className="label mt-6 text-soft">{p.context}</p>
+        <p className="mt-6 text-lg">{p.context}</p>
         {p.live || p.repo ? (
           <div className="mt-6 flex flex-wrap gap-2">
             {p.live ? (
-              <Pill href={p.live} tone="solid">
+              <Pill href={p.live} solid>
                 Live demo
               </Pill>
             ) : null}
@@ -53,24 +52,17 @@ export default async function ProjectPage({
         ) : null}
       </PageHeader>
 
-      {/* the proof strip on black: the numbers first, then the stack */}
-      <section className="mb-10 px-3 md:mb-16 md:px-5">
-        <div className="rounded-[2rem] bg-ink text-paper">
-          <div className={`${wrap} py-10 md:py-14`}>
-            <ul className="grid gap-8 sm:grid-cols-3">
-              {p.proof.map((f) => (
-                <li key={f.label}>
-                  <p className="display text-[clamp(3rem,5vw,4.5rem)] text-orange tabular-nums">
-                    {f.value}
-                  </p>
-                  <p className="label mt-3 text-paper/70">{f.label}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10">
-              <Tags items={p.stack} />
-            </div>
-          </div>
+      <section className="on-ink mb-16 md:mb-24">
+        <div className={`${wrap} py-10 md:py-14`}>
+          <ul className="grid gap-8 sm:grid-cols-3">
+            {p.proof.map((f) => (
+              <li key={f.label}>
+                <p className="display text-[clamp(3rem,7vw,7rem)]">{f.value}</p>
+                <p className="mt-2 text-lg">{f.label}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="tight mt-10 border-t-2 border-current pt-6 text-2xl">{p.stack.join(", ")}</p>
         </div>
       </section>
 

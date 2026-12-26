@@ -1,5 +1,4 @@
-/* One postmortem: number, title, severity, a pill that opens the rest.
-   Native <details>, so it works without JS. */
+/* One postmortem. Native <details>, so it works without JS. */
 export function IncidentRow({
   id,
   number,
@@ -20,43 +19,27 @@ export function IncidentRow({
   children?: React.ReactNode;
 }) {
   return (
-    <li
-      id={id}
-      className="scroll-mt-28 border-t border-line has-[details[open]]:border-transparent [li:has(details[open])+&]:border-transparent"
-    >
-      <details open={open} className="group rounded-[2rem] px-4 transition-colors duration-500 open:bg-orange/10 md:px-8">
-        <summary className="grid grid-cols-[2.5rem_1fr] items-center gap-x-4 gap-y-4 py-8 md:grid-cols-12 md:gap-10 md:py-10">
-          <span className="label self-start pt-2 tabular-nums md:col-span-1 md:self-center md:pt-0">
-            {String(number).padStart(2, "0")}
-          </span>
-          <span className="text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance md:col-span-7">
+    <li id={id} className="border-t-2 border-ink last:border-b-2">
+      <details open={open} className="group open:bg-white">
+        <summary className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 px-4 py-6 hover:bg-white md:grid-cols-12 md:gap-8 md:px-8 md:py-8">
+          <span className="display hidden text-4xl tabular-nums md:col-span-1 md:block">{number}</span>
+          <span className="tight text-[clamp(1.75rem,3.6vw,3.5rem)] text-balance md:col-span-8">
             {inc.title}
           </span>
-          <span className="col-start-2 flex items-center justify-between gap-4 md:col-span-4 md:col-start-auto">
-            <span className="label text-soft">
-              <span
-                className={`capitalize ${inc.severity === "high" ? "text-orange" : ""}`}
-              >
-                {inc.severity}
-              </span>{" "}
-              severity
-            </span>
-            <span className="press inline-flex items-center gap-2 rounded-full border border-current/25 px-5 py-2.5 text-sm font-medium group-open:border-ink group-open:bg-ink group-open:text-paper">
-              <span className="group-open:hidden">Read</span>
-              <span className="hidden group-open:inline">Close</span>
-              <span className="plus text-base leading-none">+</span>
-            </span>
+          <span className="font-semibold first-letter:uppercase max-md:row-start-2 md:col-span-2">
+            {inc.severity === "high" ? "High" : "Moderate"} severity
+          </span>
+          <span aria-hidden="true" className="plus justify-self-end text-5xl leading-none font-light">
+            +
           </span>
         </summary>
-        <div className="grid gap-4 pb-12 md:grid-cols-12 md:gap-10">
-          <div className="max-w-[60ch] space-y-5 max-md:pl-14 md:col-span-7 md:col-start-2">
-            <p className="text-xl leading-relaxed text-ink/75">
-              {inc.impact}
-            </p>
-            <p className="display text-[clamp(1.75rem,3vw,2.5rem)]">
-              {inc.resolution}
-            </p>
-            <p className="text-xl leading-relaxed">{inc.learning}</p>
+        <div className="grid gap-6 px-4 pb-10 md:grid-cols-12 md:gap-8 md:px-8 md:pb-14">
+          <p className="display text-[clamp(1.75rem,3vw,3rem)] text-balance md:col-span-6 md:col-start-2">
+            {inc.resolution}
+          </p>
+          <div className="max-w-[56ch] space-y-4 text-lg leading-relaxed md:col-span-5">
+            <p>{inc.impact}</p>
+            <p className="font-semibold">{inc.learning}</p>
             {children}
           </div>
         </div>

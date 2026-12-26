@@ -1,11 +1,10 @@
 import { PageShell } from "@/components/Page";
 import {
-  Band,
-  Break,
   Experience,
+  Fast,
   Hero,
+  Hood,
   Incidents,
-  Numbers,
   SelectedWork,
   Stack,
 } from "@/components/Sections";
@@ -21,13 +20,12 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd) }}
       />
       <Hero />
-      <Numbers />
-      <Break />
+      <Hood />
       <SelectedWork />
-      <Band />
+      <Fast />
       <Experience />
-      <Stack />
       <Incidents />
+      <Stack />
     </PageShell>
   );
 }

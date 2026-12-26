@@ -38,7 +38,8 @@ function exit(n: DiagramNode, dx: number, dy: number, pad: number) {
   return { x: n.x + W / 2 + dx * t, y: n.y + H / 2 + dy * t };
 }
 
-export function Diagram({ spec }: { spec: DiagramSpec }) {
+/* `bare` drops the caption, for the home page */
+export function Diagram({ spec, bare = false }: { spec: DiagramSpec; bare?: boolean }) {
   const byId = new Map(spec.nodes.map((n) => [n.id, n]));
 
   return (
@@ -49,7 +50,7 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
       <div className="overflow-x-auto px-4 sm:px-0">
         <svg
           viewBox={`0 0 ${spec.width} ${spec.height}`}
-          className="block w-full min-w-[560px] border border-[var(--border)] bg-[var(--bg-elev)]"
+          className="block w-full min-w-[560px] "
           role="img"
           aria-label={spec.caption}
         >
@@ -66,7 +67,7 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
               <path
                 d="M0 0.5 L7 4 L0 7.5"
                 fill="none"
-                stroke="var(--border-strong)"
+                stroke="currentColor"
                 strokeWidth="1.2"
               />
             </marker>
@@ -88,8 +89,8 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
                   y1={p.y}
                   x2={q.x}
                   y2={q.y}
-                  stroke="var(--border-strong)"
-                  strokeWidth="1"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
                   strokeDasharray={e.dashed ? "4 3" : undefined}
                   markerEnd="url(#arrow)"
                 />
@@ -99,9 +100,9 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
                     y={(p.y + q.y) / 2 + (vertical ? 3 : -6)}
                     textAnchor={vertical ? "start" : "middle"}
                     fontSize="11"
-                    fill="var(--text-tertiary)"
+                    fill="currentColor"
                     // a halo in the ground colour, so a label crossing a line stays legible
-                    stroke="var(--bg-elev)"
+                    stroke="var(--panel)"
                     strokeWidth="4"
                     paintOrder="stroke"
                   >
@@ -119,9 +120,9 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
                 y={n.y}
                 width={W}
                 height={H}
-                fill="var(--bg)"
-                stroke={n.accent ? "var(--ember)" : "var(--border-strong)"}
-                strokeWidth="1"
+                fill={n.accent ? "currentColor" : "var(--panel)"}
+                stroke="currentColor"
+                strokeWidth="1.5"
                 strokeDasharray={n.dashed ? "4 3" : undefined}
               />
               <text
@@ -129,7 +130,7 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
                 y={n.y + (n.sub ? 23 : 32)}
                 fontSize="13"
                 fontWeight="500"
-                fill="var(--foreground)"
+                fill={n.accent ? "var(--panel)" : "currentColor"}
               >
                 {n.label}
               </text>
@@ -138,7 +139,7 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
                   x={n.x + 12}
                   y={n.y + 40}
                   fontSize="11"
-                  fill={n.accent ? "var(--ember)" : "var(--text-tertiary)"}
+                  fill={n.accent ? "var(--panel)" : "currentColor"}
                 >
                   {n.sub}
                 </text>
@@ -147,9 +148,9 @@ export function Diagram({ spec }: { spec: DiagramSpec }) {
           ))}
         </svg>
       </div>
-      <figcaption className="mt-3 px-4 text-sm text-[var(--text-tertiary)] sm:px-0">
-        {spec.caption}
-      </figcaption>
+      {bare ? null : (
+        <figcaption className="mt-3 mb-8 px-4 sm:px-0">{spec.caption}</figcaption>
+      )}
     </figure>
   );
 }

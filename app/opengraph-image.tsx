@@ -4,60 +4,65 @@ export const alt = "Aman Tyagi - AI & Backend Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/* The site's palette as a card. Hex values: the renderer reads no CSS vars. */
+/* The name in squares, as on the home page: 5x7 letters, one string per row */
+const A = ["01110", "10001", "10001", "11111", "10001", "10001", "10001"];
+const M = ["10001", "11011", "10101", "10101", "10001", "10001", "10001"];
+const N = ["10001", "11001", "10101", "10011", "10001", "10001", "10001"];
+const T = ["11111", "00100", "00100", "00100", "00100", "00100", "00100"];
+const Y = ["10001", "10001", "01010", "00100", "00100", "00100", "00100"];
+const G = ["01110", "10001", "10000", "10111", "10001", "10001", "01110"];
+const I = ["111", "010", "010", "010", "010", "010", "111"];
+const DOT = 26;
+
+const Word = ({ letters }: { letters: string[][] }) => (
+  <div style={{ display: "flex", gap: DOT }}>
+    {letters.map((rows, i) => (
+      <div key={i} style={{ display: "flex", flexDirection: "column" }}>
+        {rows.map((row, y) => (
+          <div key={y} style={{ display: "flex" }}>
+            {[...row].map((on, x) => (
+              <div
+                key={x}
+                style={{
+                  width: DOT - 3,
+                  height: DOT - 3,
+                  margin: 1.5,
+                  background: on === "1" ? "#2b0710" : "transparent",
+                }}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
 export default function OpengraphImage() {
   return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        background: "#f4f2ee",
-        color: "#161513",
-        padding: 56,
-        gap: 24,
-      }}
-    >
+    (
       <div
         style={{
-          flex: 1,
+          width: "100%",
+          height: "100%",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
+          padding: 56,
+          background: "#b9d4ff",
+          color: "#2b0710",
         }}
       >
-        <div style={{ display: "flex", fontSize: 24, letterSpacing: 2, color: "#6f6c66" }}>
-          AMANTYAGI.ME
+        <div style={{ display: "flex", flexDirection: "column", gap: 34 }}>
+          <Word letters={[A, M, A, N]} />
+          <Word letters={[T, Y, A, G, I]} />
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 132, fontWeight: 700, letterSpacing: -8, lineHeight: 0.9 }}>
-            Aman Tyagi
-          </div>
-          <div style={{ fontSize: 40, marginTop: 28, color: "#3d3b37" }}>
-            AI & Backend Engineer
-          </div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30 }}>
+          <span>AI and backend engineer</span>
+          <span>amantyagi.me</span>
         </div>
       </div>
-      <div
-        style={{
-          width: 300,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#ec5a24",
-          borderRadius: 40,
-          padding: 32,
-        }}
-      >
-        <div style={{ display: "flex" }}>
-          <div style={{ width: 118, height: 236, background: "#161513", borderRadius: "118px 0 0 118px" }} />
-          <div style={{ width: 118, height: 236, background: "#161513", borderRadius: "118px 0 0 118px" }} />
-        </div>
-        <div style={{ display: "flex", fontSize: 26, lineHeight: 1.3 }}>
-          RAG, LLM agents and multi-tenant backends
-        </div>
-      </div>
-    </div>,
+    ),
     size,
   );
 }

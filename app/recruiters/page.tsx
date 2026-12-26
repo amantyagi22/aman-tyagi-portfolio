@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-  Arrow,
-  PageHeader,
-  PageShell,
-  SocialIcons,
-  wrap,
-} from "@/components/Page";
-import { Roll, Tilt } from "@/components/Motion";
+import { PageHeader, PageShell, SocialIcons, wrap } from "@/components/Page";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -58,52 +51,28 @@ export default function RecruitersPage() {
         aside={<SocialIcons />}
       />
 
-      <dl className={wrap}>
+      <ul className="on-ink">
+        {PROOF.map((p) => (
+          <li key={p.href} className="border-b-2 border-current last:border-b-0">
+            <Link
+              href={p.href}
+              className={`${wrap} grid items-center gap-2 py-8 hover:bg-white hover:text-ink md:grid-cols-12 md:gap-8 md:py-10`}
+            >
+              <span className="display text-[clamp(3rem,8.5vw,9rem)] md:col-span-7">{p.value}</span>
+              <span className="tight text-2xl md:col-span-5 md:text-3xl">{p.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <dl className={`${wrap} mt-16 md:mt-24`}>
         {FACTS.map((f) => (
-          <div
-            key={f.label}
-            className="grid gap-2 border-t border-line py-4 last:border-b md:grid-cols-12 md:gap-10"
-          >
-            <dt className="label pt-1.5 text-soft md:col-span-3">{f.label}</dt>
-            <dd className="text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug font-medium tracking-[-0.025em] md:col-span-9">
-              {f.value}
-            </dd>
+          <div key={f.label} className="grid gap-2 border-t-2 border-ink py-6 md:grid-cols-12 md:gap-8">
+            <dt className="text-lg md:col-span-4">{f.label}</dt>
+            <dd className="tight text-2xl md:col-span-8 md:text-4xl">{f.value}</dd>
           </div>
         ))}
       </dl>
-
-      <section aria-label="Proof" className={`${wrap} mt-12 md:mt-16`}>
-        <ul className="grid gap-3 md:grid-cols-3">
-          {PROOF.map((p, i) => (
-            <li
-              key={p.value}
-              className="reveal"
-              style={{ "--i": i } as React.CSSProperties}
-            >
-              <Tilt className="h-full">
-                <Link
-                  href={p.href}
-                  className={`press flex h-full min-h-56 flex-col justify-between gap-8 rounded-[2rem] p-6 md:p-7 ${
-                    i === 1 ? "bg-orange text-ink" : "bg-ink text-paper"
-                  }`}
-                >
-                  <span className="flex items-start justify-between gap-4">
-                    <span className="display text-[clamp(3rem,5vw,4.5rem)] tabular-nums">
-                      <Roll text={p.value} />
-                    </span>
-                    <Arrow
-                      className={
-                        i === 1 ? "bg-ink text-paper" : "bg-paper text-ink"
-                      }
-                    />
-                  </span>
-                  <span className="max-w-[28ch] leading-snug">{p.label}</span>
-                </Link>
-              </Tilt>
-            </li>
-          ))}
-        </ul>
-      </section>
     </PageShell>
   );
 }

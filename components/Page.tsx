@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { links } from "@/lib/data";
 import { CopyEmail } from "@/components/CopyEmail";
+import { FixBar } from "@/components/System";
+import { links } from "@/lib/data";
 import { posts } from "@/lib/writing";
 
-/* Only the hero runs wide; every other section sits in a calmer column */
-export const wide = "mx-auto w-full max-w-[1440px] px-5 md:px-10";
-export const wrap = "mx-auto w-full max-w-6xl px-5 md:px-10";
+export const wrap = "w-full px-4 md:px-8";
 
-/* Three items, like the reference: everything else lives in the footer */
 const NAV = [
   { label: "Work", href: "/#work" },
   { label: "Recruiters", href: "/recruiters" },
@@ -19,13 +17,13 @@ const FOOTER = [
   ...(posts.length ? [{ label: "Writing", href: "/writing" }] : []),
 ];
 
-/* Every page: the floating bar, the content, the dark contact block, the footer. */
+/* Every page: the top bar, the content, the contact block, the footer. */
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <div id="top" className="min-h-[100dvh] pt-20">
+    <div id="top" className="min-h-[100dvh] pt-14">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
+        className="on-ink sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2"
       >
         Skip to content
       </a>
@@ -35,43 +33,38 @@ export function PageShell({ children }: { children: React.ReactNode }) {
         <Contact />
       </main>
       <Footer />
+      <FixBar />
     </div>
   );
 }
 
 function Nav() {
   return (
-    <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-3">
-      {/* an approximation of Apple's Liquid Glass: there is no official web version */}
+    <header className="fixed inset-x-0 top-0 z-40 border-b-2 border-ink bg-ground">
       <nav
         aria-label="Main"
-        className="glass flex items-center gap-0.5 rounded-full p-1 text-[0.8125rem] whitespace-nowrap sm:p-1.5 sm:text-sm"
+        className="flex h-[3.375rem] items-stretch justify-between pl-4 text-[0.9375rem] font-semibold whitespace-nowrap max-[359px]:pl-3 max-[359px]:text-[0.8125rem] md:pl-8"
       >
-        <Link
-          href="/"
-          className="press rounded-full px-2 max-[359px]:px-1.5 py-2 font-semibold sm:px-3 tracking-[-0.01em] hover:bg-ink/5"
-        >
+        <Link href="/" className="flex items-center hover:underline">
           Aman Tyagi
         </Link>
-        {NAV.map((n) => (
-          <Link
-            key={n.href}
-            href={n.href}
-            className="press rounded-full px-2 max-[359px]:px-1.5 py-2 hover:bg-ink/5 sm:px-3"
-          >
-            {n.label}
-          </Link>
-        ))}
-        <CopyEmail
-          email={links.email}
-          className="ml-0.5 bg-ink px-3 py-2 max-[359px]:[&_svg]:hidden sm:ml-1 sm:px-3.5 text-paper hover:bg-orange"
-        />
+        <div className="flex items-stretch">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href} className="flex items-center px-2.5 hover:underline max-[359px]:px-1.5 sm:px-4">
+              {n.label}
+            </Link>
+          ))}
+          <CopyEmail
+            email={links.email}
+            className="ml-1.5 bg-ink px-3 text-ground hover:underline max-[359px]:[&_svg]:hidden sm:ml-3 sm:px-5"
+          />
+        </div>
       </nav>
     </header>
   );
 }
 
-/* The top of a sub-page: a pill back up, a big title, one line of why. */
+/* The top of a sub-page: a way back, a very wide title, one line of why. */
 export function PageHeader({
   crumb,
   title,
@@ -82,38 +75,31 @@ export function PageHeader({
   crumb?: { label: string; href: string };
   title: string;
   lede: string;
-  /* sits on the title's baseline, at the right edge */
   aside?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <section className={`${wrap} pt-6 pb-14 md:pt-8 md:pb-20`}>
+    <section className={`${wrap} pt-8 pb-14 md:pt-12 md:pb-20`}>
       {crumb ? (
-        <Link
-          href={crumb.href}
-          className="press label inline-block rounded-full border border-line px-3 py-1.5 hover:border-ink"
-        >
+        <Link href={crumb.href} className="link mb-8 inline-block font-semibold">
           {crumb.label}
         </Link>
       ) : null}
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-        <h1 className="display rise max-w-[16ch] text-[clamp(3rem,8vw,7.5rem)] text-balance">
-          {title}
-        </h1>
-        {aside}
+      <h1 className="display max-w-[14ch] text-[clamp(2.25rem,8.2vw,8.5rem)] text-balance">
+        {title}
+      </h1>
+      <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-12">
+        <div className="md:col-span-7 md:col-start-5">
+          <p className="tight max-w-[34ch] text-[clamp(1.5rem,2.6vw,2.5rem)] text-pretty">{lede}</p>
+          {children}
+          {aside ? <div className="mt-8">{aside}</div> : null}
+        </div>
       </div>
-      <p
-        className="rise mt-6 max-w-[48ch] text-lg leading-relaxed text-pretty text-[var(--text-secondary)] md:text-xl"
-        style={{ "--i": 1 } as React.CSSProperties}
-      >
-        {lede}
-      </p>
-      {children}
     </section>
   );
 }
 
-/* A Swiss row: the label in the left column, the content in the right. */
+/* A heavy rule, the title on the left, the content on the right. */
 export function TextSection({
   id,
   title,
@@ -129,17 +115,15 @@ export function TextSection({
 }) {
   return (
     <section id={id} className={wrap}>
-      <div className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-10 md:py-14">
-        <h2 className="label pt-1.5 text-soft md:col-span-3">{title}</h2>
-        <div className="min-w-0 md:col-span-9 lg:col-span-8">
+      <div className="grid gap-5 border-t-2 border-ink py-8 md:grid-cols-12 md:gap-8 md:py-12">
+        <h2 className="tight text-2xl md:col-span-4 md:text-4xl">{title}</h2>
+        <div className="min-w-0 md:col-span-8">
           {children}
           {steps ? (
-            <ol className="space-y-3">
+            <ol className="max-w-[62ch] space-y-4">
               {body.map((t, i) => (
-                <li key={i} className="flex gap-4 text-lg leading-relaxed">
-                  <span className="label shrink-0 pt-1.5 text-orange tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                <li key={i} className="grid grid-cols-[2.5rem_1fr] text-lg leading-relaxed">
+                  <span className="tight pt-1 text-xl tabular-nums">{i + 1}</span>
                   <span>{t}</span>
                 </li>
               ))}
@@ -159,67 +143,21 @@ export function TextSection({
   );
 }
 
-export function Tags({ items }: { items: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5">
-      {items.map((t) => (
-        <li
-          key={t}
-          className="label rounded-full border border-current/20 px-3 py-1.5"
-        >
-          {t}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/* An arrow in a filled circle: the reference's one recurring ornament */
-export function Arrow({
-  className = "bg-ink text-paper",
-}: {
-  className?: string;
-}) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`grid size-10 shrink-0 place-items-center rounded-full ${className}`}
-    >
-      <svg
-        viewBox="0 0 16 16"
-        className="arrow size-3.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-      >
-        <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
-      </svg>
-    </span>
-  );
-}
-
-const PILL = {
-  solid: "bg-ink text-paper hover:bg-orange",
-  onOrange: "bg-ink text-paper hover:bg-paper hover:text-ink",
-  outline:
-    "border border-current/25 hover:border-ink hover:bg-ink hover:text-paper",
-};
-
 export function Pill({
   href,
   children,
-  tone = "outline",
+  solid = false,
 }: {
   href: string;
   children: React.ReactNode;
-  tone?: keyof typeof PILL;
+  solid?: boolean;
 }) {
   const external = href.startsWith("http");
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
-      className={`press inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium ${PILL[tone]}`}
+      className={`btn ${solid ? "btn-solid" : ""}`}
     >
       {children}
       {external ? <span aria-hidden="true">↗</span> : null}
@@ -227,122 +165,49 @@ export function Pill({
   );
 }
 
-/* One outline circle and two half discs, the reference's geometry. */
-export function Shapes({
-  className = "",
-  fill = "var(--ink)",
-  stroke = "var(--paper)",
-}: {
-  className?: string;
-  fill?: string;
-  stroke?: string;
-}) {
-  return (
-    <svg viewBox="0 0 300 150" aria-hidden="true" className={className}>
-      <circle
-        cx="75"
-        cy="75"
-        r="73"
-        fill="none"
-        stroke={stroke}
-        strokeWidth="1.5"
-      />
-      <path d="M225 0A75 75 0 0 0 225 150Z" fill={fill} />
-      <path d="M300 0A75 75 0 0 0 300 150Z" fill={fill} />
-    </svg>
-  );
-}
-
 function Contact() {
   return (
-    <section id="contact" className="mt-24 px-3 md:mt-32 md:px-5">
-      <div className="relative overflow-hidden rounded-[2rem] bg-ink text-paper">
-        <Shapes
-          className="absolute -top-6 right-8 hidden w-[24rem] opacity-90 md:block"
-          fill="var(--orange)"
-          stroke="var(--paper)"
-        />
-        <div className={`${wrap} relative py-14 md:py-20`}>
-          <h2 className="display text-[clamp(3.25rem,9vw,8rem)]">
-            <span className="text-paper/45">Let&apos;s build</span>
-            <br />
-            the next one.
-          </h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-7">
-              <p className="max-w-[44ch] text-lg leading-relaxed text-paper/75">
-                Hiring for SDE 2, AI or backend roles? I&apos;m in India (IST),
-                open to remote and available immediately.
-              </p>
-              <CopyEmail
-                email={links.email}
-                label={links.email.replace(/^mailto:/, "")}
-                className="mt-8 bg-paper px-6 py-3.5 text-base font-medium text-ink hover:bg-orange"
-              />
-            </div>
-            <ul className="flex flex-col gap-2 text-[clamp(1.75rem,2.6vw,2.25rem)] font-semibold tracking-[-0.04em] md:col-span-5 md:items-end">
-              <li>
-                <a
-                  href={links.linkedin}
-                  target="_blank"
-                  rel="noopener"
-                  className="hover:text-orange"
-                >
-                  LinkedIn ↗
-                </a>
-              </li>
-              <li>
-                <a
-                  href={links.github}
-                  target="_blank"
-                  rel="noopener"
-                  className="hover:text-orange"
-                >
-                  GitHub ↗
-                </a>
-              </li>
-              <li>
-                <Link href="/resume" className="hover:text-orange">
-                  Resume →
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <section id="contact" className={`${wrap} mt-24 border-t-2 border-ink pt-10 pb-16 md:mt-36 md:pt-14 md:pb-24`}>
+      <h2 className="display stretch text-[min(8.6vw,9.5rem)] whitespace-nowrap">Put me on call.</h2>
+      <div className="mt-10 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-8">
+        <p className="tight max-w-[30ch] text-[clamp(1.5rem,2.4vw,2.25rem)] md:col-span-6">
+          Hiring for SDE 2, AI or backend roles? I&apos;m in India (IST), open to
+          remote and available immediately.
+        </p>
+        <div className="flex flex-col items-start gap-6 md:col-span-6">
+          <CopyEmail
+            email={links.email}
+            label={links.email.replace(/^mailto:/, "")}
+            className="btn btn-solid px-5 py-4 text-lg md:text-2xl"
+          />
+          <SocialIcons />
         </div>
       </div>
     </section>
   );
 }
 
-/* The row of links, then the name so big the page edge cuts it off. */
 function Footer() {
   return (
-    <footer>
-      <div
-        className={`${wrap} label flex flex-col gap-4 py-8 text-soft md:flex-row md:items-center md:justify-between`}
-      >
-        <span>© {new Date().getFullYear()} Aman Tyagi · India, IST</span>
-        <nav aria-label="More" className="flex flex-wrap gap-x-5 gap-y-2">
+    <footer className="on-ink">
+      <div className={`${wrap} flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between`}>
+        <span>© {new Date().getFullYear()} Aman Tyagi, India</span>
+        <nav aria-label="More" className="flex flex-wrap gap-x-6 gap-y-2">
           {FOOTER.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:text-ink">
+            <Link key={n.href} href={n.href} className="hover:underline">
               {n.label}
             </Link>
           ))}
         </nav>
-        <a href="#top" className="hover:text-ink">
-          ↑ Back to top
+        <a href="#top" className="hover:underline">
+          Back to top
         </a>
-      </div>
-      <div aria-hidden="true" className="h-[11vw] overflow-hidden">
-        <p className="display text-center text-[18.5vw] leading-[0.8] whitespace-nowrap">
-          Aman Tyagi
-        </p>
       </div>
     </footer>
   );
 }
 
-/* The reference's row of black circles: brand marks (official glyphs) and a page */
+/* Brand marks (official glyphs) and a page */
 const ICONS = [
   {
     label: "LinkedIn",
@@ -366,34 +231,25 @@ const ICONS = [
 
 export function SocialIcons() {
   return (
-    <ul className="flex gap-1">
+    <ul className="flex flex-wrap gap-2">
       {ICONS.map((i) => (
         <li key={i.label}>
           <a
             href={i.href}
-            aria-label={i.label}
-            title={i.label}
-            {...(i.href.startsWith("http")
-              ? { target: "_blank", rel: "noopener" }
-              : {})}
-            className="press grid size-12 place-items-center rounded-full bg-ink text-paper hover:bg-orange"
+            {...(i.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+            className="btn"
           >
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
-              className="size-5"
+              className="size-4"
               {...(i.fill
                 ? { fill: "currentColor" }
-                : {
-                    fill: "none",
-                    stroke: "currentColor",
-                    strokeWidth: 1.75,
-                    strokeLinecap: "round",
-                    strokeLinejoin: "round",
-                  })}
+                : { fill: "none", stroke: "currentColor", strokeWidth: 2 })}
             >
               <path d={i.d} />
             </svg>
+            {i.label}
           </a>
         </li>
       ))}

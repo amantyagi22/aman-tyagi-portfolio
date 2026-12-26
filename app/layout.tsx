@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
-import { Reveal } from "@/components/Motion";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-/* Geist everywhere: pulled tight for display, plain for text */
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+/* One variable family for everything, from condensed to very wide */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  display: "swap",
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -39,11 +38,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} h-full antialiased`}
+      className={`${archivo.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans">
         {children}
-        <Reveal />
       </body>
     </html>
   );

@@ -32,18 +32,18 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="press label rounded-full border border-line px-3 py-1.5 whitespace-nowrap hover:border-ink"
+      className="btn whitespace-nowrap"
     >
       Save PDF
     </button>
   );
 }
 
-/* A Swiss row, like the rest of the site: label left, content right. */
+/* Like the rest of the site: left, content right. */
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-5 border-t border-line py-10 md:grid-cols-12 md:gap-10 print:block print:py-5">
-      <h2 className="label pt-1.5 text-soft md:col-span-3 print:mb-4 print:pt-0">{label}</h2>
+    <section className="grid gap-5 border-t-2 border-ink py-10 md:grid-cols-12 md:gap-10 print:block print:py-5">
+      <h2 className="tight text-2xl md:col-span-3 print:mb-4 print:pt-0">{label}</h2>
       <div className="min-w-0 md:col-span-9">{children}</div>
     </section>
   );
@@ -51,19 +51,19 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 export function RecruiterResume() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pt-14 pb-20 md:px-10 md:pt-20 print:p-0">
+    <div className="mx-auto w-full px-4 pt-14 pb-20 md:px-8 md:pt-20 print:p-0">
       <header className="pb-12 print:pb-6">
         <h1 className="display text-[clamp(3.25rem,8vw,6rem)]">Aman Tyagi</h1>
         <p className="mt-5 text-xl font-medium tracking-[-0.02em] md:text-2xl">
           Senior Software Engineer, AI &amp; Backend
-          <span className="text-soft"> · India</span>
+          <span> · India</span>
         </p>
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] text-[var(--text-secondary)]">
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
           {CONTACT.map((c) => (
             <li key={c.href}>
               <a
                 href={c.href}
-                className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-orange"
+                className="link"
               >
                 {c.label}
               </a>
@@ -82,17 +82,17 @@ export function RecruiterResume() {
           {chapters.map((c) => (
             <article key={c.company}>
               <div className="flex break-after-avoid flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <h3 className="text-2xl font-semibold tracking-[-0.03em]">{c.company}</h3>
-                <p className="label text-soft tabular-nums">{prettyDates(c.dates)}</p>
+                <h3 className="tight text-3xl">{c.company}</h3>
+                <p className="tabular-nums">{prettyDates(c.dates)}</p>
               </div>
-              <p className="mt-1 break-after-avoid text-[var(--text-secondary)]">
-                {c.role} <span className="text-soft">· {c.location}</span>
+              <p className="mt-1 break-after-avoid">
+                {c.role} <span>· {c.location}</span>
               </p>
               <ul className="mt-6 max-w-[68ch] space-y-6">
                 {c.items.map((item) => (
-                  <li key={item.title} className="break-inside-avoid border-l-2 border-orange pl-4">
+                  <li key={item.title} className="break-inside-avoid">
                     <p className="font-semibold tracking-[-0.01em]">{item.title}</p>
-                    <p className="mt-1 leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-1 leading-relaxed">
                       {item.description}
                     </p>
                     <p className="mt-2 text-[0.9375rem] font-medium first-letter:uppercase">{item.impact}</p>
@@ -101,21 +101,21 @@ export function RecruiterResume() {
               </ul>
             </article>
           ))}
-          <p className="text-[var(--text-secondary)]">
+          <p>
             <span className="font-semibold text-ink">Earlier</span>
-            <span className="text-soft"> · </span>
+            <span> · </span>
             Founding Engineer, Duckcart (2022)
-            <span className="text-soft"> · </span>
+            <span> · </span>
             DevOps Engineer Intern, Recruit CRM (2022-23)
           </p>
         </div>
       </Row>
 
       <Row label="Skills">
-        <dl className="divide-y divide-line">
+        <dl className="divide-y divide-ink">
           {branchTitles.map(([b, title]) => (
             <div key={b} className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[10rem_1fr] sm:gap-6">
-              <dt className="label pt-1 text-soft">{title}</dt>
+              <dt className="pt-1">{title}</dt>
               <dd className="leading-relaxed">
                 {treeNodes
                   .filter((n) => n.branch === b)
@@ -130,7 +130,7 @@ export function RecruiterResume() {
       <Row label="Focus areas">
         <ul className="flex flex-wrap gap-2">
           {focusAreas.map((f) => (
-            <li key={f.label} className="rounded-full border border-line px-4 py-2 text-[0.9375rem]">
+            <li key={f.label} className="border-2 border-ink px-3 py-1.5">
               {f.label}
             </li>
           ))}

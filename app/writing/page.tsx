@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Arrow, PageHeader, PageShell, wrap } from "@/components/Page";
+import { PageHeader, PageShell, wrap } from "@/components/Page";
 import { pageMeta } from "@/lib/seo";
 import { posts } from "@/lib/writing";
 
@@ -19,17 +19,12 @@ export default function WritingPage() {
       <PageHeader title="Writing" lede="Real decisions, written up: the problem, what I did, what I would change." />
       <ul className={`${wrap}`}>
         {posts.map((p) => (
-          <li key={p.slug} className="border-t border-line last:border-b">
-            <Link href={`/writing/${p.slug}`} className="group grid gap-3 py-8 md:grid-cols-12 md:items-center md:gap-10">
-              <span className="label text-soft md:col-span-3">{p.draft ? "Draft, dev only" : p.date}</span>
+          <li key={p.slug} className="border-t-2 border-ink last:border-b-2">
+            <Link href={`/writing/${p.slug}`} className="group grid gap-3 py-8 md:grid-cols-12 md:gap-8">
+              <span className="text-lg md:col-span-4">{p.draft ? "Draft, dev only" : p.date}</span>
               <span className="md:col-span-8">
-                <span className="block text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight font-semibold tracking-[-0.035em] group-hover:text-orange">
-                  {p.title}
-                </span>
-                <span className="mt-2 block max-w-[60ch] text-lg text-[var(--text-secondary)]">{p.summary}</span>
-              </span>
-              <span className="md:col-span-1 md:justify-self-end">
-                <Arrow />
+                <span className="tight block text-[clamp(1.75rem,3.6vw,3.5rem)] group-hover:underline">{p.title}</span>
+                <span className="mt-3 block max-w-[60ch] text-lg">{p.summary}</span>
               </span>
             </Link>
           </li>

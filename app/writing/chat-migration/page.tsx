@@ -24,7 +24,7 @@ export default function ChatMigrationPost() {
         title={post.title}
         lede="At Playo I moved the full messaging history of more than 600,000 users from CometChat to SendBird. The cutover took under 50 minutes, every message arrived intact, and nobody saw downtime. This is how, and why the rollback path mattered more than the migration."
       >
-        <p className="label mt-4 text-soft">
+        <p className="mt-4">
           {post.draft ? "draft, not published" : post.date}
         </p>
       </PageHeader>
