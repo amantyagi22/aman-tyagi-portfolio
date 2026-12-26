@@ -1,6 +1,7 @@
 import { PageShell } from "@/components/Page";
 import {
   Band,
+  Break,
   Experience,
   Hero,
   Incidents,
@@ -21,8 +22,9 @@ export default function Home() {
       />
       <Hero />
       <Numbers />
-      <Band />
+      <Break />
       <SelectedWork />
+      <Band />
       <Experience />
       <Stack />
       <Incidents />

@@ -7,6 +7,8 @@ import {
   wide,
   wrap,
 } from "@/components/Page";
+import { BreakIt, YourIncident } from "@/components/BreakIt";
+import { IncidentRow } from "@/components/IncidentRow";
 import { DotField, Roll, Tilt } from "@/components/Motion";
 import {
   branchTitles,
@@ -68,7 +70,12 @@ export function Hero() {
           <p className="max-w-[24ch] text-[clamp(1.75rem,min(3.4vw,6svh),3rem)] leading-[1.05] font-medium tracking-[-0.035em] text-balance">
             I build the systems you never think about, until they stop working.
           </p>
-          <SocialIcons />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <SocialIcons />
+            <Pill href="#break" tone="outline">
+              Try to break one <span aria-hidden="true">↓</span>
+            </Pill>
+          </div>
         </div>
 
         <div
@@ -334,9 +341,19 @@ export function Experience() {
   );
 }
 
-/* Postmortems as a numbered list: number, title, severity, a pill that
-   opens the rest. The open one lifts into an orange card and the rules
-   around it step aside. Native <details>, so it works without JS. */
+/* The hero's promise, made playable. */
+export function Break() {
+  return (
+    <section id="break" className={`${wrap} mt-24 scroll-mt-28 md:mt-32`}>
+      <Heading label="Live system">Go on, break it.</Heading>
+      <BreakIt />
+    </section>
+  );
+}
+
+/* Postmortems as a numbered list. The open one lifts into an orange card
+   and the rules around it step aside. An outage the visitor causes in
+   BreakIt is filed at the end. */
 export function Incidents() {
   return (
     <section id="incidents" className={`${wrap} mt-24 md:mt-32`}>
@@ -345,57 +362,19 @@ export function Incidents() {
         {incidents.map((inc, i) => {
           const post = posts.find((p) => p.incident === inc.id);
           return (
-            <li
-              key={inc.id}
-              className="border-t border-line has-[details[open]]:border-transparent [li:has(details[open])+&]:border-transparent"
-            >
-              <details className="group rounded-[2rem] px-4 transition-colors duration-500 open:bg-orange/10 md:px-8">
-                <summary className="grid grid-cols-[2.5rem_1fr] items-center gap-x-4 gap-y-4 py-8 md:grid-cols-12 md:gap-10 md:py-10">
-                  <span className="label self-start pt-2 tabular-nums md:col-span-1 md:self-center md:pt-0">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance md:col-span-7">
-                    {inc.title}
-                  </span>
-                  <span className="col-start-2 flex items-center justify-between gap-4 md:col-span-4 md:col-start-auto">
-                    <span className="label text-soft">
-                      <span
-                        className={`capitalize ${inc.severity === "high" ? "text-orange" : ""}`}
-                      >
-                        {inc.severity}
-                      </span>{" "}
-                      severity
-                    </span>
-                    <span className="press inline-flex items-center gap-2 rounded-full border border-current/25 px-5 py-2.5 text-sm font-medium group-open:border-ink group-open:bg-ink group-open:text-paper">
-                      <span className="group-open:hidden">Read</span>
-                      <span className="hidden group-open:inline">Close</span>
-                      <span className="plus text-base leading-none">+</span>
-                    </span>
-                  </span>
-                </summary>
-                <div className="grid gap-4 pb-12 md:grid-cols-12 md:gap-10">
-                  <div className="max-w-[60ch] space-y-5 max-md:pl-14 md:col-span-7 md:col-start-2">
-                    <p className="text-xl leading-relaxed text-ink/75">
-                      {inc.impact}
-                    </p>
-                    <p className="display text-[clamp(1.75rem,3vw,2.5rem)]">
-                      {inc.resolution}
-                    </p>
-                    <p className="text-xl leading-relaxed">{inc.learning}</p>
-                    {post ? (
-                      <Link
-                        href={`/writing/${post.slug}`}
-                        className="label inline-block underline decoration-orange underline-offset-4 hover:text-orange"
-                      >
-                        {post.draft ? "Full write-up (draft)" : "Full write-up"}
-                      </Link>
-                    ) : null}
-                  </div>
-                </div>
-              </details>
-            </li>
+            <IncidentRow key={inc.id} number={i + 1} incident={inc}>
+              {post ? (
+                <Link
+                  href={`/writing/${post.slug}`}
+                  className="label inline-block underline decoration-orange underline-offset-4 hover:text-orange"
+                >
+                  {post.draft ? "Full write-up (draft)" : "Full write-up"}
+                </Link>
+              ) : null}
+            </IncidentRow>
           );
         })}
+        <YourIncident number={incidents.length + 1} />
       </ol>
     </section>
   );
