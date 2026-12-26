@@ -49,7 +49,7 @@ function Nav() {
       >
         <Link
           href="/"
-          className="press rounded-full px-2 py-2 font-semibold sm:px-3 tracking-[-0.01em] hover:bg-ink/5"
+          className="press rounded-full px-2 max-[359px]:px-1.5 py-2 font-semibold sm:px-3 tracking-[-0.01em] hover:bg-ink/5"
         >
           Aman Tyagi
         </Link>
@@ -57,14 +57,14 @@ function Nav() {
           <Link
             key={n.href}
             href={n.href}
-            className="press rounded-full px-2 py-2 hover:bg-ink/5 sm:px-3"
+            className="press rounded-full px-2 max-[359px]:px-1.5 py-2 hover:bg-ink/5 sm:px-3"
           >
             {n.label}
           </Link>
         ))}
         <CopyEmail
           email={links.email}
-          className="ml-0.5 bg-ink px-3 py-2 sm:ml-1 sm:px-3.5 text-paper hover:bg-orange"
+          className="ml-0.5 bg-ink px-3 py-2 max-[359px]:[&_svg]:hidden sm:ml-1 sm:px-3.5 text-paper hover:bg-orange"
         />
       </nav>
     </header>
