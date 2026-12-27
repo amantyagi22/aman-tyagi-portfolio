@@ -87,7 +87,9 @@ export default function Home() {
           <Note side="right" className="top-[45%]">follows your cursor,<br />press for a click</Note>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end">
             <div className="relative flex-none">
-              <Image src="/aman.webp" alt="Pixel-art portrait of Aman Tyagi wearing headphones" width={432} height={432} unoptimized priority className="size-28 rounded-full border border-fg/70 bg-bg sm:size-40" />
+              <span className="block size-28 overflow-hidden rounded-full border border-fg/70 bg-bg sm:size-40">
+                <Image src="/aman-line.webp" alt="Line drawing of Aman Tyagi wearing headphones, on graph paper" width={432} height={432} unoptimized priority className="size-full mix-blend-multiply dark:mix-blend-screen dark:invert" />
+              </span>
               <p aria-hidden="true" className="absolute inset-y-0 right-full mr-4 flex w-4 items-center justify-center border-y border-faint font-mono text-[10px] text-faint max-xl:hidden">
                 <span className="absolute inset-y-0 left-1/2 w-px bg-faint" />
                 <span className="relative -rotate-90 bg-bg px-1">Ø160</span>
@@ -116,6 +118,7 @@ export default function Home() {
               Open to SDE 2, AI and backend roles
             </Fact>
             <Fact icon="mail"><a href={`mailto:${links.email}`} className="link break-all">{links.email}</a></Fact>
+            <Fact icon="eye">Visitor no. <span className="font-medium text-accent"><Visitor /></span></Fact>
           </ul>
         </section>
         <section className="rule relative flex gap-2 p-4">
