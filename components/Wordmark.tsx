@@ -5,9 +5,8 @@ import { useEffect, useRef } from "react";
 /* The name set very large at the foot of the page, in letters built on a grid
    and filled with hatching. Two rows above the letters for the tall strokes
    of t and i, two below for the tails of y and g.
-   It is laid out like a type specimen: the four lines every letter sits on
-   are drawn and named. The squares are plotted in from the left when the
-   name scrolls into view, and they fill with colour under the pointer. */
+   The squares are plotted in from the left when the name scrolls into view,
+   and they fill with colour under the pointer. */
 
 const LETTERS: Record<string, string[]> = {
   a: ["", "", ".##.", "...#", ".###", "#..#", ".###", "", ""],
@@ -35,13 +34,6 @@ const FILL = all.map(([x, y]) => `M${x} ${y}h1v1h-1Z`).join("");
 const EDGE = all
   .map(([x, y]) => (on(x, y - 1) ? "" : `M${x} ${y}h1`) + (on(x, y + 1) ? "" : `M${x} ${y + 1}h1`) + (on(x - 1, y) ? "" : `M${x} ${y}v1`) + (on(x + 1, y) ? "" : `M${x + 1} ${y}v1`))
   .join("");
-
-const GUIDES = [
-  [0, "ascender"],
-  [2, "x-height"],
-  [7, "baseline"],
-  [9, "descender"],
-] as const;
 
 export function Wordmark() {
   const svg = useRef<SVGSVGElement>(null);
@@ -75,7 +67,7 @@ export function Wordmark() {
 
   return (
     <div aria-hidden="true" className="rule overflow-hidden px-4 pt-14">
-      <svg ref={svg} viewBox={`-3.2 -0.6 ${width + 3.4} 10.2`} className="wordmark mx-auto block w-full max-w-[1280px]" fill="none">
+      <svg ref={svg} viewBox={`-0.1 -0.1 ${width + 0.2} 9.2`} className="wordmark mx-auto block w-full max-w-[1280px]" fill="none">
         <defs>
           <pattern id="hatch-word" width="0.22" height="0.22" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
             <path d="M0 0V0.22" stroke="var(--accent)" strokeOpacity="0.32" strokeWidth="0.03" />
@@ -85,12 +77,6 @@ export function Wordmark() {
             <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
           </radialGradient>
         </defs>
-        {GUIDES.map(([y, name]) => (
-          <g key={name}>
-            <path d={`M-0.6 ${y}H${width + 0.2}`} stroke="var(--line)" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeDasharray="3 4" />
-            <text x="-0.9" y={y + 0.1} textAnchor="end" fill="var(--faint)" className="font-mono" fontSize="0.3">{name}</text>
-          </g>
-        ))}
         {all.map(([x, y]) => (
           <rect key={`${x},${y}`} className="cell" x={x} y={y} width="1" height="1" fill="url(#hatch-word)" style={{ "--x": x } as React.CSSProperties} />
         ))}
@@ -100,7 +86,7 @@ export function Wordmark() {
       </svg>
       <p className="mx-auto mt-5 flex max-w-[1280px] items-center gap-3 border-x border-faint pb-6 font-mono text-[10px] text-faint">
         <span className="h-px flex-1 bg-faint" />
-        amantyagi.me, set on a {width} by 9 grid
+        amantyagi.me
         <span className="h-px flex-1 bg-faint" />
       </p>
     </div>
