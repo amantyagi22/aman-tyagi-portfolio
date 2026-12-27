@@ -5,7 +5,10 @@ import { Clock, ThemeButton } from "@/components/Live";
 import { Wordmark } from "@/components/Wordmark";
 import { jobs, links, numbers, skills, work, years } from "@/lib/data";
 import { jsonLd, personJsonLd } from "@/lib/seo";
-import pkg from "../package.json";
+import next from "next/package.json";
+import react from "react/package.json";
+import tailwind from "tailwindcss/package.json";
+import typescript from "typescript/package.json";
 
 const out = { target: "_blank", rel: "noopener" };
 
@@ -46,8 +49,8 @@ function Note({ children, side, className }: { children: React.ReactNode; side: 
 /* The foot of the sheet: who made it, from what, and when */
 const BUILD = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";
 const BUILT = new Date().toISOString().slice(0, 10);
-const version = (name: keyof typeof pkg.dependencies | keyof typeof pkg.devDependencies) =>
-  `${name}@${({ ...pkg.dependencies, ...pkg.devDependencies })[name].replace(/^[\^~]/, "")}`;
+// the versions actually installed, not the ranges asked for
+const STACK = [next, react, tailwind, typescript].map((p) => `${p.name}@${p.version}`);
 
 function Spec({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
@@ -267,9 +270,7 @@ export default function Home() {
           <Spec label="Build date">{BUILT}</Spec>
           <Spec label="Typeface">Geist</Spec>
           <Spec label="Stack" className="col-span-2">
-            <p>{version("next")}</p>
-            <p>{version("react")}</p>
-            <p>{version("tailwindcss")}</p>
+            {STACK.map((s) => <p key={s}>{s}</p>)}
           </Spec>
           <Spec label="Local time"><Clock /></Spec>
           <Spec label="For agents">
