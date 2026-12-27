@@ -20,14 +20,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfcfb" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0d0f" },
-  ],
+  themeColor: "#fcfcfb",
 };
 
-/* Set the theme before the first paint, so the page never flashes the wrong one */
-const THEME = `try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}`;
+/* Set the theme before the first paint, so the page never flashes the wrong one.
+   Light unless the visitor picked dark with the button. */
+const THEME = `try{document.documentElement.dataset.theme=localStorage.theme||"light"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

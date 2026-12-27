@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { Cover, Mark } from "@/components/Cover";
 import { Icon, type IconKey } from "@/components/Icon";
-import { Clock, Speak, Taglines, ThemeButton, Visitor } from "@/components/Live";
-import { Wordmark } from "@/components/Wordmark";
+import { Clock, Signature, Speak, Taglines, ThemeButton, Visitor } from "@/components/Live";
 import { jobs, links, skills, work, years } from "@/lib/data";
 import { jsonLd, personJsonLd } from "@/lib/seo";
 
@@ -19,9 +18,9 @@ function Heading({ children, count }: { children: string; count?: number }) {
   );
 }
 
-function Fact({ icon, children }: { icon: IconKey; children: React.ReactNode }) {
+function Fact({ icon, children, className = "" }: { icon: IconKey; children: React.ReactNode; className?: string }) {
   return (
-    <li className="flex items-center gap-4">
+    <li className={`flex items-center gap-4 ${className}`}>
       <span className="box box-soft size-6">
         <Icon name={icon} className="size-3.5" />
       </span>
@@ -118,8 +117,9 @@ export default function Home() {
           <Note side="right" className="top-[45%]">follows your cursor,<br />press for a click</Note>
           <div className="pointer-events-none relative flex items-end">
             <div className="relative flex-none sm:-mt-19">
-              <span className="block size-28 overflow-hidden rounded-full border border-fg/70 bg-bg sm:size-40">
-                <Image src="/aman-line.webp" alt="Line drawing of Aman Tyagi wearing headphones" width={480} height={480} unoptimized priority className="size-full mix-blend-multiply dark:mix-blend-screen dark:invert" />
+              <span className="block size-28 overflow-hidden rounded-full border border-fg/70 bg-bg sm:size-40 dark:border-line">
+                <Image src="/aman-line.webp" alt="Line drawing of Aman Tyagi wearing headphones" width={480} height={480} unoptimized priority className="size-full mix-blend-multiply dark:hidden" />
+                <Image src="/aman-dark.webp" alt="Drawing of Aman Tyagi wearing headphones" width={480} height={480} unoptimized className="hidden size-full dark:block" />
               </span>
               <p aria-hidden="true" className="absolute inset-y-0 right-full mr-4 flex w-4 items-center justify-center border-y border-faint font-mono text-[10px] text-faint max-xl:hidden">
                 <span className="absolute inset-y-0 left-1/2 w-px bg-faint" />
@@ -144,10 +144,14 @@ export default function Home() {
 
         <section className="rule relative">
           <ul className="relative grid gap-x-8 gap-y-2.5 p-4 font-mono text-[13px] sm:grid-cols-2 sm:before:absolute sm:before:inset-y-0 sm:before:left-1/2 sm:before:border-l sm:before:border-dashed sm:before:border-line">
-            <Fact icon="code">Senior Software Engineer <span className="font-medium text-accent">@Delightree</span></Fact>
-            <Fact icon="clock"><Clock /></Fact>
+            <Fact icon="code" className="sm:col-span-2">Senior Software Engineer <span className="font-medium text-accent">@Delightree</span></Fact>
             <Fact icon="pin">Gurgaon, India</Fact>
+            <Fact icon="clock"><Clock /></Fact>
             <Fact icon="mail"><a href={`mailto:${links.email}`} className="link break-all">{links.email}</a></Fact>
+            <Fact icon="briefcase">
+              <span className="mr-2 inline-block size-1.5 rounded-full bg-[#2fa36b] align-middle" />
+              Open to offers
+            </Fact>
           </ul>
         </section>
         <section className="rule relative flex flex-wrap items-center gap-2 p-4">
@@ -157,10 +161,6 @@ export default function Home() {
               <Icon name={r.icon} className="size-5" />
             </a>
           ))}
-          <p className="ml-auto flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-[13px]">
-            <span className="size-1.5 rounded-full bg-[#2fa36b]" />
-            Open to offers
-          </p>
         </section>
         <Hatch />
 
@@ -312,13 +312,14 @@ export default function Home() {
             <p><a href={links.resume} {...out} className="link">Resume</a></p>
           </Spec>
           <Spec label="Approved by">
-            <p aria-hidden="true" className="-rotate-3 border-b border-line pt-3 pb-1 font-hand text-3xl leading-none text-accent">Aman T.</p>
+            <Signature className="-ml-2 w-36 text-accent" />
             <p className="font-sans text-sm font-medium tracking-wide uppercase">Aman Tyagi</p>
           </Spec>
         </dl>
       </footer>
+      {/* a last ruled line and a little room, so the sheet has a bottom edge */}
+      <div aria-hidden="true" className="rule relative h-12" />
     </div>
-    <Wordmark />
     </>
   );
 }

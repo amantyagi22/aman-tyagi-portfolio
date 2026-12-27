@@ -26,13 +26,13 @@
   --wash: color-mix(in srgb, var(--accent) 5%, var(--bg));
 }
 [data-theme="dark"] {
-  --bg: #0d0d0f;
-  --fg: #ededf0;
-  --muted: #a0a0aa;
-  --faint: #6c6c76;
-  --draw: #5d5d68;
-  --line: #232327;
-  --accent: #8fa2ff;
+  --bg: #121215;
+  --fg: #f1f1f4;
+  --muted: #b4b4be;
+  --faint: #868692;
+  --draw: #9494a2;
+  --line: #303038;
+  --accent: #9db0ff;
   color-scheme: dark;
 }
 
@@ -147,9 +147,16 @@
     opacity: 0;
   }
 
-  /* the big name is plotted in, square by square, from the left */
-  .wordmark[data-plot] .cell {
-    animation: plot 260ms calc(var(--x) * 22ms) both;
+  /* the signature: ink shows only where the pen line has passed */
+  .sign .ink {
+    mask: url("/signature.webp") center / 100% 100% no-repeat;
+  }
+  .sign polyline {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .sign[data-on] polyline {
+    animation: sign var(--ms) var(--wait) linear forwards;
   }
 
   /* the line under the name changes every few seconds */
@@ -184,8 +191,8 @@
   }
 }
 
-@keyframes plot {
-  from { opacity: 0; translate: 0 0.5px; }
+@keyframes sign {
+  to { stroke-dashoffset: 0; }
 }
 @keyframes flip {
   from { opacity: 0; translate: 0 0.5em; filter: blur(4px); }
@@ -197,4 +204,5 @@
     animation: none !important;
     transition: none !important;
   }
+  .sign polyline { stroke-dashoffset: 0; }
 }
