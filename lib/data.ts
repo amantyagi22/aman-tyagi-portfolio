@@ -28,9 +28,14 @@ export const work: { name: string; about: string; hue: string; stat: string; hre
   { name: "AI Debugging Simulator", about: "Scores how you investigate a production incident, then an AI coach tells you what you missed.", hue: "#e0567a", stat: "Play it", href: links.play },
 ];
 
+/* Before and after, in milliseconds, so the bars can be drawn to scale */
+export const figures = [
+  { name: "Leaderboard load time", before: 4500, after: 50, was: "4.5 s", now: "50 ms", gain: "90x faster" },
+  { name: "Search response", before: 4000, after: 1000, was: "4 s", now: "under 1 s", gain: "over 4x faster" },
+];
+
 export const numbers = [
   ["Users migrated with zero downtime", "600,000+"],
-  ["Leaderboard speed-up", "90x"],
   ["Legal reports generated a day", "350+"],
   ["Teammates' pull requests reviewed", "50+"],
 ];
@@ -40,6 +45,8 @@ export const jobs = [
     company: "Delightree",
     role: "Senior Software Engineer",
     dates: "06.2025 - now",
+    from: "2025-06",
+    to: "",
     place: "Bangalore, India",
     about: "Building the AI and platform layer of a multi-tenant product for franchise businesses, and running releases across four repositories.",
     points: [
@@ -56,6 +63,8 @@ export const jobs = [
     company: "Playo",
     role: "Software Engineer",
     dates: "09.2024 - 06.2025",
+    from: "2024-09",
+    to: "2025-06",
     place: "Bangalore, India",
     about: "Backend for a sports app with a large, active community.",
     points: [
@@ -69,6 +78,8 @@ export const jobs = [
     company: "Teal India",
     role: "Software Engineer",
     dates: "02.2023 - 08.2024",
+    from: "2023-02",
+    to: "2024-08",
     place: "Bangalore, India",
     about: "Tools that turn piles of property documents into legal reports.",
     points: [

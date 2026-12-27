@@ -3,7 +3,7 @@ import { Cover, Mark } from "@/components/Cover";
 import { Icon, type IconKey } from "@/components/Icon";
 import { Clock, Speak, Taglines, ThemeButton, Visitor } from "@/components/Live";
 import { Wordmark } from "@/components/Wordmark";
-import { jobs, links, numbers, skills, work, years } from "@/lib/data";
+import { figures, jobs, links, numbers, skills, work, years } from "@/lib/data";
 import { jsonLd, personJsonLd } from "@/lib/seo";
 
 const out = { target: "_blank", rel: "noopener" };
@@ -55,7 +55,34 @@ function Spec({ label, children, className = "" }: { label: string; children: Re
   );
 }
 
-const TAGLINES = ["AI agents and the backends under them.", "Senior Software Engineer.", "From proof of concept to production.", "Zero-downtime migrations."];
+const TAGLINES = ["AI agents and the backends under them.", "I make slow things fast.", "4.5 seconds, now 50 milliseconds.", "600,000 users moved. Nobody noticed.", "Proof of concept to production."];
+
+/* The career as a ruler: every job a hatched length, drawn to scale in months */
+const month = (ym: string) => (ym ? Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5)) - 1 : new Date().getFullYear() * 12 + new Date().getMonth());
+const START = Math.min(...jobs.map((j) => month(j.from)));
+const SPAN = month("") + 1 - START;
+const along = (m: number) => `${(((m - START) / SPAN) * 100).toFixed(2)}%`;
+const YEARS = Array.from({ length: 12 }, (_, i) => Math.ceil(START / 12) + i).filter((y) => y * 12 < START + SPAN);
+
+function Ruler() {
+  return (
+    <div aria-hidden="true" className="rule px-4 pt-4 pb-3">
+      <div className="relative h-16 font-mono text-[10px] text-faint">
+        {jobs.map((j, i) => (
+          <div key={j.company} className="absolute top-0 h-9" style={{ left: along(month(j.from)), right: `calc(100% - ${along(j.to ? Math.min(month(j.to) + 1, month(jobs[i - 1].from)) : month("") + 1)})` }}>
+            <p className={`truncate pb-1 ${i === 0 ? "font-medium text-accent" : "text-muted"}`}>{j.company}</p>
+            <div className={`h-4 border ${i === 0 ? "border-accent" : "border-faint"} ruler-fill`} />
+          </div>
+        ))}
+        <div className="absolute inset-x-0 top-11 border-t border-faint" />
+        {YEARS.map((y) => (
+          <p key={y} className="absolute top-11 -translate-x-1/2 border-l border-faint pt-2 pl-1.5 leading-none" style={{ left: along(y * 12) }}>{y}</p>
+        ))}
+        <p className="absolute top-11 right-0 border-r border-accent pt-2 pr-1.5 leading-none text-accent">now</p>
+      </div>
+    </div>
+  );
+}
 
 const REACH = [
   { label: "X", icon: "x", href: links.x },
@@ -150,6 +177,7 @@ export default function Home() {
         <section id="experience" className="relative">
           <Note side="right" className="top-16">I&apos;m here now</Note>
           <Heading count={jobs.length}>Experience</Heading>
+          <Ruler />
           {jobs.map((job, i) => (
             <details key={job.company} open className="rule">
               <summary className="flex items-start gap-3 p-4">
@@ -184,8 +212,28 @@ export default function Home() {
         <Hatch />
 
         <section className="rule px-4 py-5">
-          <p className="text-center font-mono text-xs tracking-widest text-faint uppercase">By the numbers</p>
-          <dl className="mt-4 space-y-2">
+          <p className="text-center font-mono text-xs tracking-widest text-faint uppercase">Drawn to scale</p>
+          {figures.map((f, i) => (
+            <figure key={f.name} className="mt-5">
+              <figcaption className="flex items-baseline justify-between gap-3">
+                <span><span className="mr-2 font-mono text-xs text-faint">Fig. {i + 1}</span>{f.name}</span>
+                <span className="font-mono text-[13px] font-medium text-accent">{f.gain}</span>
+              </figcaption>
+              <div className="mt-2 grid grid-cols-[3.5rem_1fr] items-center gap-x-3 gap-y-1.5 font-mono text-xs text-muted">
+                <span>before</span>
+                <span className="flex items-center gap-2">
+                  <span className="ruler-fill h-3.5 flex-1 border border-faint" />
+                  <span className="w-20">{f.was}</span>
+                </span>
+                <span className="text-accent">after</span>
+                <span className="flex items-center gap-2">
+                  <span className="flex flex-1"><span className="h-3.5 min-w-[3px] bg-accent" style={{ width: `${(f.after / f.before) * 100}%` }} /></span>
+                  <span className="w-20 text-fg">{f.now}</span>
+                </span>
+              </div>
+            </figure>
+          ))}
+          <dl className="mt-6 space-y-2 border-t border-dashed border-line pt-4">
             {numbers.map(([label, value]) => (
               <div key={label} className="flex items-baseline gap-3">
                 <dt>{label}</dt>
