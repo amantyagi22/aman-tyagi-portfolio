@@ -17,51 +17,29 @@ const CAREER_START = new Date("2022-11-01");
 export const years = () =>
   `${Math.floor((Date.now() - CAREER_START.getTime()) / (365.25 * 24 * 60 * 60 * 1000))}+`;
 
-export type IconName = "pulse" | "doc" | "terminal" | "swap" | "bolt";
+/* hue: the small square of colour beside each piece of work */
+export const work: { name: string; about: string; hue: string; stat: string; href?: string }[] = [
+  { name: "Launch-risk agent", about: "An AI agent that predicts which store openings will slip, and ranks what is blocking them.", hue: "#5b7cfa", stat: "110+ tests, in beta" },
+  { name: "RAG assistant", about: "Answers from each company's own documents, with sources, and never from anyone else's.", hue: "#2fa36b", stat: "In production" },
+  { name: "Chat migration", about: "A whole user base moved between chat providers in under 50 minutes, with zero downtime.", hue: "#e8833a", stat: "600,000+ users" },
+  { name: "Leaderboard", about: "A ranking page that took 4.5 seconds to open now takes 50 milliseconds.", hue: "#d9a514", stat: "90x faster" },
+  { name: "Integration platform", about: "One shape for every outside tool, so adding a new provider takes four files.", hue: "#9b6bdf", stat: "5 live integrations" },
+  { name: "AI Debugging Simulator", about: "Scores how you investigate a production incident, then an AI coach tells you what you missed.", hue: "#e0567a", stat: "Play it", href: links.play },
+];
 
-export const work: { name: string; about: string; icon: IconName; tile: string; href?: string; stat?: string }[] = [
-  {
-    name: "Launch-risk agent",
-    about: "An AI agent that predicts which store openings will slip, and ranks what is blocking them.",
-    icon: "pulse",
-    tile: "linear-gradient(140deg,#8fd3ff,#3b82f6)",
-    stat: "In beta",
-  },
-  {
-    name: "RAG assistant",
-    about: "Answers from each company's own documents, with sources, and never from anyone else's.",
-    icon: "doc",
-    tile: "linear-gradient(140deg,#a7e9a0,#22a55b)",
-    stat: "In production",
-  },
-  {
-    name: "AI Debugging Simulator",
-    about: "Scores how you investigate a production incident, then an AI coach tells you what you missed.",
-    icon: "terminal",
-    tile: "linear-gradient(140deg,#3a3a3a,#111)",
-    href: links.play,
-  },
-  {
-    name: "Chat migration",
-    about: "600,000+ users moved between chat providers in under 50 minutes, with zero downtime.",
-    icon: "swap",
-    tile: "linear-gradient(140deg,#ffc58a,#f97316)",
-    stat: "600,000+ users",
-  },
-  {
-    name: "Leaderboard",
-    about: "A ranking page that took 4.5 seconds to open now takes 50 milliseconds.",
-    icon: "bolt",
-    tile: "linear-gradient(140deg,#ffe58a,#f5b301)",
-    stat: "90x faster",
-  },
+export const numbers = [
+  ["Users migrated with zero downtime", "600,000+"],
+  ["Leaderboard speed-up", "90x"],
+  ["Legal reports generated a day", "350+"],
+  ["Teammates' pull requests reviewed", "50+"],
 ];
 
 export const jobs = [
   {
     company: "Delightree",
     role: "Senior Software Engineer",
-    dates: "Jun 2025 - Now",
+    dates: "06.2025 - now",
+    place: "Bangalore, India",
     about: "Building the AI and platform layer of a multi-tenant product for franchise businesses, and running releases across four repositories.",
     points: [
       "Took an AI launch-risk agent from my own proof of concept to beta, with 110+ tests",
@@ -76,7 +54,8 @@ export const jobs = [
   {
     company: "Playo",
     role: "Software Engineer",
-    dates: "Sep 2024 - Jun 2025",
+    dates: "09.2024 - 06.2025",
+    place: "Bangalore, India",
     about: "Backend for a sports app with a large, active community.",
     points: [
       "Rebuilt the leaderboard on a tiered Redis cache: 4.5 seconds down to 50 milliseconds",
@@ -88,7 +67,8 @@ export const jobs = [
   {
     company: "Teal India",
     role: "Software Engineer",
-    dates: "Feb 2023 - Aug 2024",
+    dates: "02.2023 - 08.2024",
+    place: "Bangalore, India",
     about: "Tools that turn piles of property documents into legal reports.",
     points: [
       "Built a document-extraction framework behind 350+ legal reports a day, cutting hours to minutes",
@@ -99,7 +79,7 @@ export const jobs = [
 ];
 
 export const skills = [
-  { group: "AI", names: ["RAG", "AI agents", "Hybrid search", "LLM evaluation", "MCP", "AWS Bedrock", "LangGraph", "Langfuse"] },
+  { group: "AI and LLM", names: ["RAG", "AI agents", "Hybrid search", "LLM evaluation", "MCP", "AWS Bedrock", "LangGraph", "Langfuse"] },
   { group: "Backend", names: ["TypeScript", "Python", "Node.js", "GraphQL", "FastAPI", "REST", "React"] },
   { group: "Data and cloud", names: ["MongoDB", "Redis", "BigQuery", "Weaviate", "AWS Lambda", "SQS", "Docker", "GitHub Actions"] },
 ];
