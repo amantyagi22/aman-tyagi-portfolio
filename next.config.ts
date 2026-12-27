@@ -1,9 +1,22 @@
 import type { NextConfig } from "next";
 
+/* The site is one page. Links to the pages it used to have land on the part
+   that replaced them. Temporary, so browsers do not remember them for good. */
+const MOVED: [string, string][] = [
+  ["/work", "/#stories"],
+  ["/work/launch-risk-agent", "/#sense"],
+  ["/work/rag-assistant", "/#worlds"],
+  ["/work/debugging-simulator", "/#training"],
+  ["/recruiters", "/#contact"],
+  ["/resume", "/#issues"],
+  ["/how-i-build", "/"],
+  ["/writing", "/"],
+  ["/writing/:slug", "/#train"],
+];
+
 const nextConfig: NextConfig = {
-  // the work list lives on the home page; old /work links land there
   async redirects() {
-    return [{ source: "/work", destination: "/#work", permanent: true }];
+    return MOVED.map(([source, destination]) => ({ source, destination, permanent: false }));
   },
 };
 
