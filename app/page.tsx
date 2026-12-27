@@ -147,20 +147,20 @@ export default function Home() {
             <Fact icon="code">Senior Software Engineer <span className="font-medium text-accent">@Delightree</span></Fact>
             <Fact icon="clock"><Clock /></Fact>
             <Fact icon="pin">Bangalore, India</Fact>
-            <Fact icon="briefcase">
-              <span className="mr-2 inline-block size-1.5 rounded-full bg-[#2fa36b] align-middle" />
-              Open to offers
-            </Fact>
             <Fact icon="mail"><a href={`mailto:${links.email}`} className="link break-all">{links.email}</a></Fact>
           </ul>
         </section>
-        <section className="rule relative flex gap-2 p-4">
+        <section className="rule relative flex flex-wrap items-center gap-2 p-4">
           <Note side="left" className="top-2">say hello</Note>
           {REACH.map((r) => (
             <a key={r.label} href={r.href} aria-label={r.label} title={r.label} className="box size-10 hover:border-accent hover:text-accent" {...(r.icon === "mail" ? {} : out)}>
               <Icon name={r.icon} className="size-5" />
             </a>
           ))}
+          <p className="ml-auto flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-[13px]">
+            <span className="size-1.5 rounded-full bg-[#2fa36b]" />
+            Open to offers
+          </p>
         </section>
         <Hatch />
 
