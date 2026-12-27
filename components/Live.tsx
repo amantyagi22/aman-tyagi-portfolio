@@ -61,16 +61,18 @@ export function Visitor() {
   return <span className="tabular-nums">{count ? count.toLocaleString("en-US") : "-"}</span>;
 }
 
-/* Says the name out loud, with the browser's own voice */
+/* Says the name out loud. Plays the recording at public/name.mp3 when there
+   is one, and falls back to the browser's own voice when there is not. */
 export function Speak({ text }: { text: string }) {
-  const say = () => {
-    if (!("speechSynthesis" in window)) return;
-    const line = new SpeechSynthesisUtterance(text);
-    line.lang = "en-IN";
-    line.rate = 0.9;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(line);
-  };
+  const say = () =>
+    new Audio("/name.mp3").play().catch(() => {
+      if (!("speechSynthesis" in window)) return;
+      const line = new SpeechSynthesisUtterance(text);
+      line.lang = "en-IN";
+      line.rate = 0.9;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(line);
+    });
   return (
     <button type="button" onClick={say} aria-label={`Hear how to say ${text}`} className="pointer-events-auto flex-none text-faint transition-colors hover:text-fg active:scale-90">
       <Icon name="volume" className="size-[18px]" />
