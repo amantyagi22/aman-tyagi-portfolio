@@ -3,7 +3,7 @@ import { Cover, Mark } from "@/components/Cover";
 import { Icon, type IconKey } from "@/components/Icon";
 import { Clock, Speak, Taglines, ThemeButton, Visitor } from "@/components/Live";
 import { Wordmark } from "@/components/Wordmark";
-import { figures, jobs, links, numbers, skills, work, years } from "@/lib/data";
+import { jobs, links, skills, work, years } from "@/lib/data";
 import { jsonLd, personJsonLd } from "@/lib/seo";
 
 const out = { target: "_blank", rel: "noopener" };
@@ -89,6 +89,7 @@ const REACH = [
   { label: "GitHub", icon: "github", href: links.github },
   { label: "LinkedIn", icon: "linkedin", href: links.linkedin },
   { label: "Email", icon: "mail", href: `mailto:${links.email}` },
+  { label: "Resume (PDF)", icon: "file", href: links.resume },
 ] as const;
 
 export default function Home() {
@@ -157,7 +158,7 @@ export default function Home() {
         <section className="rule relative flex gap-2 p-4">
           <Note side="left" className="top-2">say hello</Note>
           {REACH.map((r) => (
-            <a key={r.label} href={r.href} aria-label={r.label} className="box size-10 hover:border-accent hover:text-accent" {...(r.icon === "mail" ? {} : out)}>
+            <a key={r.label} href={r.href} aria-label={r.label} title={r.label} className="box size-10 hover:border-accent hover:text-accent" {...(r.icon === "mail" ? {} : out)}>
               <Icon name={r.icon} className="size-5" />
             </a>
           ))}
@@ -208,40 +209,6 @@ export default function Home() {
               </div>
             </details>
           ))}
-        </section>
-        <Hatch />
-
-        <section className="rule px-4 py-5">
-          <p className="text-center font-mono text-xs tracking-widest text-faint uppercase">Drawn to scale</p>
-          {figures.map((f, i) => (
-            <figure key={f.name} className="mt-5">
-              <figcaption className="flex items-baseline justify-between gap-3">
-                <span><span className="mr-2 font-mono text-xs text-faint">Fig. {i + 1}</span>{f.name}</span>
-                <span className="font-mono text-[13px] font-medium text-accent">{f.gain}</span>
-              </figcaption>
-              <div className="mt-2 grid grid-cols-[3.5rem_1fr] items-center gap-x-3 gap-y-1.5 font-mono text-xs text-muted">
-                <span>before</span>
-                <span className="flex items-center gap-2">
-                  <span className="ruler-fill h-3.5 flex-1 border border-faint" />
-                  <span className="w-20">{f.was}</span>
-                </span>
-                <span className="text-accent">after</span>
-                <span className="flex items-center gap-2">
-                  <span className="flex flex-1"><span className="h-3.5 min-w-[3px] bg-accent" style={{ width: `${(f.after / f.before) * 100}%` }} /></span>
-                  <span className="w-20 text-fg">{f.now}</span>
-                </span>
-              </div>
-            </figure>
-          ))}
-          <dl className="mt-6 space-y-2 border-t border-dashed border-line pt-4">
-            {numbers.map(([label, value]) => (
-              <div key={label} className="flex items-baseline gap-3">
-                <dt>{label}</dt>
-                <span aria-hidden="true" className="flex-1 border-b border-dotted border-faint/60" />
-                <dd className="font-mono font-medium text-accent">{value}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
         <Hatch />
 
@@ -341,6 +308,7 @@ export default function Home() {
             <p><a href={links.github} {...out} className="link">GitHub</a></p>
             <p><a href={links.linkedin} {...out} className="link">LinkedIn</a></p>
             <p><a href={links.play} {...out} className="link">Simulator</a></p>
+            <p><a href={links.resume} {...out} className="link">Resume</a></p>
           </Spec>
           <Spec label="Approved by">
             <p aria-hidden="true" className="-rotate-3 border-b border-line pt-3 pb-1 font-hand text-3xl leading-none text-accent">Aman T.</p>

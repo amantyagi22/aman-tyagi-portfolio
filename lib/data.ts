@@ -9,6 +9,7 @@ export const links = {
   site: "https://www.amantyagi.me",
   email: "amantyagi2k@gmail.com",
   play: "https://debugging-simulator.vercel.app",
+  resume: "/Aman-Tyagi-Resume.pdf",
   code: "https://github.com/amantyagi22/debugging-simulator",
 };
 
@@ -26,18 +27,6 @@ export const work: { name: string; about: string; hue: string; stat: string; hre
   { name: "Leaderboard", about: "A ranking page that took 4.5 seconds to open now takes 50 milliseconds.", hue: "#d9a514", stat: "90x faster" },
   { name: "Integration platform", about: "One shape for every outside tool, so adding a new provider takes four files.", hue: "#9b6bdf", stat: "5 live integrations" },
   { name: "AI Debugging Simulator", about: "Scores how you investigate a production incident, then an AI coach tells you what you missed.", hue: "#e0567a", stat: "Play it", href: links.play },
-];
-
-/* Before and after, in milliseconds, so the bars can be drawn to scale */
-export const figures = [
-  { name: "Leaderboard load time", before: 4500, after: 50, was: "4.5 s", now: "50 ms", gain: "90x faster" },
-  { name: "Search response", before: 4000, after: 1000, was: "4 s", now: "under 1 s", gain: "over 4x faster" },
-];
-
-export const numbers = [
-  ["Users migrated with zero downtime", "600,000+"],
-  ["Legal reports generated a day", "350+"],
-  ["Teammates' pull requests reviewed", "50+"],
 ];
 
 export const jobs = [

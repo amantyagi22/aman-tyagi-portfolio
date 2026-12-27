@@ -6,7 +6,7 @@ const MOVED: [string, string][] = [
   ["/work", "/#work"],
   ["/work/:slug", "/#work"],
   ["/recruiters", "/#contact"],
-  ["/resume", "/#experience"],
+  ["/resume", "/Aman-Tyagi-Resume.pdf"],
   ["/how-i-build", "/"],
   ["/writing", "/"],
   ["/writing/:slug", "/#work"],
