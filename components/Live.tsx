@@ -208,9 +208,7 @@ export function Signature({ className = "" }: { className?: string }) {
 /* The portrait. Each press shows the next expression for a moment, with a
    small bounce, then the usual face comes back. The extra drawings are only
    fetched once the pointer is on the portrait, or it has focus.
-   ponytail: the expressions exist as light drawings only, so in the dark
-   theme a press bounces and clicks but the face stays; add dark drawings to
-   public/faces and a second set of images here when they exist. */
+   Every expression has a light drawing and a dark one. */
 const FACES = ["wink", "smile", "surprised", "music"];
 
 export function Face() {
@@ -237,7 +235,10 @@ export function Face() {
       <Image src="/aman-dark.webp" alt="" width={480} height={480} unoptimized className="hidden size-full dark:block" />
       {armed &&
         FACES.map((name, i) => (
-          <Image key={name} src={`/faces/${name}.webp`} alt="" width={480} height={480} unoptimized className={`absolute inset-0 size-full bg-bg dark:hidden ${i === face ? "" : "opacity-0"}`} />
+          <span key={name} className={i === face ? "" : "opacity-0"}>
+            <Image src={`/faces/${name}.webp`} alt="" width={480} height={480} unoptimized className="absolute inset-0 size-full bg-bg dark:hidden" />
+            <Image src={`/faces/${name}-dark.webp`} alt="" width={480} height={480} unoptimized className="absolute inset-0 hidden size-full dark:block" />
+          </span>
         ))}
     </button>
   );
