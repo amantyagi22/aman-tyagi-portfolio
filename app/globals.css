@@ -26,13 +26,13 @@
   --wash: color-mix(in srgb, var(--accent) 5%, var(--bg));
 }
 [data-theme="dark"] {
-  --bg: #0d0d0f;
-  --fg: #ededf0;
-  --muted: #a0a0aa;
-  --faint: #6c6c76;
-  --draw: #5d5d68;
-  --line: #232327;
-  --accent: #8fa2ff;
+  --bg: #121215;
+  --fg: #f1f1f4;
+  --muted: #b4b4be;
+  --faint: #868692;
+  --draw: #9494a2;
+  --line: #303038;
+  --accent: #9db0ff;
   color-scheme: dark;
 }
 
