@@ -12,9 +12,13 @@ export function ThemeButton() {
     localStorage.theme = next;
   };
   return (
-    <button type="button" onClick={flip} aria-label="Switch between light and dark" className="box size-8 hover:text-accent">
-      <Icon name="sun" className="size-4 dark:hidden" />
-      <Icon name="moon" className="hidden size-4 dark:block" />
+    <button type="button" onClick={flip} aria-label="Switch between light and dark" className="relative grid size-8 touch-manipulation place-items-center text-fg hover:text-accent">
+      {/* a wider target for fingers */}
+      <span aria-hidden="true" className="absolute size-11 pointer-fine:hidden" />
+      {/* a half-filled circle that turns over in the dark: the "Dark Side" icon from toggles.dev, as used on chanhdai.com */}
+      <svg viewBox="0 0 32 32" aria-hidden="true" className="size-3.5" fill="currentColor">
+        <path d="M16 .5C7.4.5.5 7.4.5 16S7.4 31.5 16 31.5 31.5 24.6 31.5 16 24.6.5 16 .5zm0 28.1V3.4C23 3.4 28.6 9 28.6 16S23 28.6 16 28.6z" className="origin-center transition-transform duration-500 dark:rotate-180" />
+      </svg>
     </button>
   );
 }
