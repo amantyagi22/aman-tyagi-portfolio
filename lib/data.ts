@@ -1,6 +1,5 @@
-/* Every fact on the site, from Aman's resume (December 2026).
-   Delightree work is under NDA: described generically, no internal names,
-   customers or code. */
+/* Every fact on the site comes from public/Aman-Tyagi-Resume.pdf.
+   The PDF is the source of truth: when it changes, change this file to match. */
 
 export const links = {
   github: "https://github.com/amantyagi22",
@@ -21,12 +20,12 @@ export const years = () =>
 
 /* hue: the small square of colour beside each piece of work */
 export const work: { name: string; about: string; hue: string; stat: string; href?: string }[] = [
-  { name: "Launch-risk agent", about: "An AI agent that predicts which store openings will slip, and ranks what is blocking them.", hue: "#5b7cfa", stat: "110+ tests, in beta" },
-  { name: "RAG assistant", about: "Answers from each company's own documents, with sources, and never from anyone else's.", hue: "#2fa36b", stat: "In production" },
+  { name: "Launch-risk agent", about: "An AI agent that watches store openings across 280 brands, predicts delays and ranks what is blocking them.", hue: "#5b7cfa", stat: "2,500+ openings" },
+  { name: "RAG assistant", about: "Answers from each brand's own documents, with sources, and never from anyone else's.", hue: "#2fa36b", stat: "69% to 83% relevant" },
   { name: "Chat migration", about: "A whole user base moved between chat providers in under 50 minutes, with zero downtime.", hue: "#e8833a", stat: "600,000+ users" },
-  { name: "Leaderboard", about: "A ranking page that took 4.5 seconds to open now takes 50 milliseconds.", hue: "#d9a514", stat: "90x faster" },
-  { name: "Integration platform", about: "One shape for every outside tool, so adding a new provider takes four files.", hue: "#9b6bdf", stat: "5 live integrations" },
-  { name: "AI Debugging Simulator", about: "Scores how you investigate a production incident, then an AI coach tells you what you missed.", hue: "#e0567a", stat: "Play it", href: links.play },
+  { name: "Leaderboard", about: "A ranking page that took 3 seconds to open now takes 200 milliseconds.", hue: "#d9a514", stat: "93% faster" },
+  { name: "Integration framework", about: "Built from scratch to sync CRM, accounting and meeting data with outside tools.", hue: "#9b6bdf", stat: "5 live integrations" },
+  { name: "AI Debugging Simulator", about: "Drops you into a realistic production incident, then scores your diagnosis out of 100.", hue: "#e0567a", stat: "Play it", href: links.play },
 ];
 
 export const jobs = [
@@ -37,17 +36,18 @@ export const jobs = [
     dates: "06.2025 - now",
     from: "2025-06",
     to: "",
-    place: "Bangalore, India",
-    about: "Building the AI and platform layer of a multi-tenant product for franchise businesses, and running releases across four repositories.",
+    place: "Remote, Gurgaon",
+    about: "Building the AI and platform layer of a product for franchise businesses, and owning releases across 5 repositories.",
     points: [
-      "Took an AI launch-risk agent from my own proof of concept to beta, with 110+ tests",
-      "Built a production RAG assistant with two layers of tenant isolation and cited answers",
-      "Unified 9 kinds of work behind one GraphQL query for web and mobile, with 54 end-to-end tests",
-      "Shipped an integration platform with 5 live integrations, where a new provider takes 4 files",
-      "Hardened sign-in across 3 services and closed 3 more security gaps",
-      "Reviewed and merged 50+ teammates' pull requests as release integrator",
+      "Built an AI launch-risk agent on LangGraph and AWS that monitors 2,500+ store openings across 280 brands",
+      "Rebuilt the AI assistant as a RAG service, raising relevant answers from 69% to 83%, with citations and per-brand data isolation",
+      "Shipped a unified work inbox: 9 modules behind one GraphQL query for web and mobile, with 54 end-to-end tests",
+      "Built the integration framework from scratch and led the team that shipped 5 integrations, syncing 15,000+ records",
+      "Designed the ticketing system from scratch: 17 GraphQL APIs, auto-routing and role-based access",
+      "Reviewed and merged 75+ teammates' pull requests into production",
+      "Built a sprint capacity planner on PostgreSQL that syncs Jira daily, so work is assigned by real capacity",
     ],
-    tags: ["Python", "TypeScript", "GraphQL", "MongoDB", "AWS Bedrock", "Weaviate", "BigQuery"],
+    tags: ["Python", "TypeScript", "LangGraph", "GraphQL", "AWS Bedrock", "Weaviate", "PostgreSQL"],
   },
   {
     company: "Playo",
@@ -59,9 +59,8 @@ export const jobs = [
     place: "Bangalore, India",
     about: "Backend for a sports app with a large, active community.",
     points: [
-      "Rebuilt the leaderboard on a tiered Redis cache: 4.5 seconds down to 50 milliseconds",
-      "Moved search to MongoDB Atlas Search with distance queries: 4 seconds down to under 1",
-      "Migrated 600,000+ users from CometChat to SendBird in under 50 minutes, with zero downtime",
+      "Moved leaderboard ranking into a tiered Redis cache with MongoDB search indexes: 3 seconds down to 200 milliseconds",
+      "Migrated 600,000+ users with their groups, chats and messages from CometChat to SendBird in under 50 minutes, with zero downtime",
     ],
     tags: ["Node.js", "Redis", "MongoDB", "SendBird"],
   },
@@ -73,17 +72,17 @@ export const jobs = [
     from: "2023-02",
     to: "2024-08",
     place: "Bangalore, India",
-    about: "Tools that turn piles of property documents into legal reports.",
+    about: "Tools that speed up legal due-diligence reports for banks.",
     points: [
-      "Built a document-extraction framework behind 350+ legal reports a day, cutting hours to minutes",
-      "Shipped live analytics over Socket.io with updates in under a second",
+      "Cut report turnaround from 7 hours to 30 minutes with a tool that pre-fills each report from past ones, behind 150+ reports a day",
+      "Replaced manual page refreshes with a live assignment dashboard on Socket.io, with updates in under a second",
     ],
     tags: ["Node.js", "MongoDB", "Socket.io"],
   },
 ];
 
 export const skills = [
-  { group: "AI and LLM", names: ["RAG", "AI agents", "Hybrid search", "LLM evaluation", "MCP", "AWS Bedrock", "LangGraph", "Langfuse"] },
-  { group: "Backend", names: ["TypeScript", "Python", "Node.js", "GraphQL", "FastAPI", "REST", "React"] },
-  { group: "Data and cloud", names: ["MongoDB", "Redis", "BigQuery", "Weaviate", "AWS Lambda", "SQS", "Docker", "GitHub Actions"] },
+  { group: "AI and LLM", names: ["LLM agents", "RAG", "LangGraph", "LangChain", "MCP", "AWS Bedrock", "Vector search", "Embeddings", "Weaviate", "Langfuse"] },
+  { group: "Backend", names: ["Node.js", "TypeScript", "Python", "Go", "C++", "Express.js", "FastAPI", "GraphQL", "REST", "SQL"] },
+  { group: "Data and cloud", names: ["MongoDB", "PostgreSQL", "Redis", "AWS Lambda", "SQS", "EventBridge", "S3", "Docker", "Socket.io", "Bull queues", "GitHub Actions"] },
 ];
