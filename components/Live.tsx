@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { play } from "@/lib/sound";
@@ -200,6 +201,44 @@ export function Signature({ className = "" }: { className?: string }) {
       <svg ref={pen} viewBox="0 0 24 24" aria-hidden="true" className="pointer-events-none absolute size-8 -translate-x-[8%] -translate-y-[92%] text-muted opacity-0 transition-opacity duration-300" fill="var(--bg)" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round">
         <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5ZM15 5l4 4" />
       </svg>
+    </button>
+  );
+}
+
+/* The portrait. Each press shows the next expression for a moment, with a
+   small bounce, then the usual face comes back. The extra drawings are only
+   fetched once the pointer is on the portrait, or it has focus.
+   ponytail: the expressions exist as light drawings only, so in the dark
+   theme a press bounces and clicks but the face stays; add dark drawings to
+   public/faces and a second set of images here when they exist. */
+const FACES = ["wink", "smile", "surprised", "music"];
+
+export function Face() {
+  const box = useRef<HTMLButtonElement>(null);
+  const [armed, setArmed] = useState(false);
+  const [face, setFace] = useState(-1);
+  const turn = useRef(0);
+  const back = useRef(0);
+  useEffect(() => () => clearTimeout(back.current), []);
+
+  const react = () => {
+    play("click-soft", 0.3);
+    setArmed(true);
+    setFace(turn.current++ % FACES.length);
+    clearTimeout(back.current);
+    back.current = window.setTimeout(() => setFace(-1), 1600);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    box.current?.animate([{ scale: 1 }, { scale: 0.92 }, { scale: 1.05 }, { scale: 1 }], { duration: 320, easing: "ease-out" });
+  };
+
+  return (
+    <button ref={box} type="button" onClick={react} onPointerEnter={() => setArmed(true)} onFocus={() => setArmed(true)} aria-label="Portrait of Aman Tyagi. Press for a reaction." className="pointer-events-auto relative block size-28 cursor-pointer touch-manipulation overflow-hidden rounded-full border border-fg/70 bg-bg sm:size-40 dark:border-line">
+      <Image src="/aman-line.webp" alt="" width={480} height={480} unoptimized priority className="size-full mix-blend-multiply dark:hidden" />
+      <Image src="/aman-dark.webp" alt="" width={480} height={480} unoptimized className="hidden size-full dark:block" />
+      {armed &&
+        FACES.map((name, i) => (
+          <Image key={name} src={`/faces/${name}.webp`} alt="" width={480} height={480} unoptimized className={`absolute inset-0 size-full bg-bg dark:hidden ${i === face ? "" : "opacity-0"}`} />
+        ))}
     </button>
   );
 }
