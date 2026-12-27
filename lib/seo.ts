@@ -11,7 +11,7 @@ export const personJsonLd = {
   worksFor: { "@type": "Organization", name: "Delightree" },
   address: { "@type": "PostalAddress", addressCountry: "IN" },
   email: `mailto:${links.email}`,
-  sameAs: [links.github, links.linkedin],
+  sameAs: [links.github, links.linkedin, links.x],
   knowsAbout: skills.flatMap((s) => s.names),
 };
 

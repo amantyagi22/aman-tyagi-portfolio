@@ -5,6 +5,7 @@
 export const links = {
   github: "https://github.com/amantyagi22",
   linkedin: "https://www.linkedin.com/in/aman-tyagi-700a06190/",
+  x: "https://x.com/peacetyagi",
   site: "https://www.amantyagi.me",
   email: "amantyagi2k@gmail.com",
   play: "https://debugging-simulator.vercel.app",
