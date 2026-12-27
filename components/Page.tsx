@@ -4,14 +4,6 @@ import { CopyEmail } from "@/components/CopyEmail";
 import { Icon } from "@/components/Icon";
 import { Scene } from "@/components/Scene";
 import { links } from "@/lib/data";
-import { posts } from "@/lib/writing";
-
-const FOOTER = [
-  { label: "For recruiters", href: "/recruiters" },
-  { label: "How I build", href: "/how-i-build" },
-  { label: "Resume", href: "/resume" },
-  ...(posts.length ? [{ label: "Writing", href: "/writing" }] : []),
-];
 
 const address = links.email.replace(/^mailto:/, "");
 
@@ -185,13 +177,6 @@ function Contact() {
               Aman Tyagi
             </p>
             <p className="mt-4 text-sm text-mute">Thanks for scrolling all the way down.</p>
-            <nav aria-label="More" className="mt-4 flex flex-wrap justify-center gap-2">
-              {FOOTER.map((n) => (
-                <Link key={n.href} href={n.href} className="btn">
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
           </div>
         </Section>
       </div>
