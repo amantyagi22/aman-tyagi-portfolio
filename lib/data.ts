@@ -22,7 +22,6 @@ export interface Issue {
   company: string;
   role: string;
   dates: string;
-  line: string;
   feats: { what: string; result: string }[];
 }
 
@@ -32,7 +31,6 @@ export const issues: Issue[] = [
     company: "Delightree",
     role: "Senior Software Engineer",
     dates: "Jun 2025 to now",
-    line: "Many tenants. One web.",
     feats: [
       { what: "One list of everything assigned to you", result: "One query over 9 kinds of work, on web and mobile. 54 end-to-end tests." },
       { what: "Integration platform", result: "5 live integrations. A new one takes 4 files, and the whole team builds them this way." },
@@ -48,7 +46,6 @@ export const issues: Issue[] = [
     company: "Playo",
     role: "Software Engineer",
     dates: "Sep 2024 to Jun 2025",
-    line: "Faster than a page load.",
     feats: [
       { what: "The leaderboard", result: "4.5 seconds to 50 milliseconds. That was the chase." },
       { what: "The chat migration", result: "600,000+ users, zero downtime. That was the train." },
@@ -60,7 +57,6 @@ export const issues: Issue[] = [
     company: "Teal India",
     role: "Software Engineer",
     dates: "Feb 2023 to Aug 2024",
-    line: "The case of the endless paperwork.",
     feats: [
       { what: "Documents that read themselves", result: "350+ legal reports a day. Hours of work down to minutes." },
       { what: "Live dashboards", result: "Updates in under a second, across many servers." },
