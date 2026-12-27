@@ -85,7 +85,7 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="rule relative h-[clamp(300px,53.5vw,400px)]">
+        <section className="rule relative h-[clamp(264px,53.5vw,400px)]">
           <Cover />
           <Note side="right" className="top-[45%]">follows your cursor,<br />press for a click</Note>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end">
@@ -97,7 +97,7 @@ export default function Home() {
               </p>
             </div>
             <div className="min-w-0 flex-1 bg-bg/80">
-              <h1 className="flex items-center gap-2 border-t border-line px-4 py-1 text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-3xl">
+              <h1 className="flex items-center gap-2 border-t border-line px-4 py-1 text-[1.75rem] leading-tight font-semibold tracking-tight whitespace-nowrap max-[360px]:text-2xl sm:text-3xl">
                 Aman Tyagi
                 <span role="img" aria-label="Verified" className="flex-none text-[#1d8cf0]">
                   <Icon name="verified" className="size-5" />

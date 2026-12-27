@@ -137,7 +137,7 @@
     transition: opacity 120ms;
   }
   .cover[data-pressed] .top {
-    translate: 0 22px;
+    translate: 0 20px;
     transition-duration: 70ms;
   }
   .cover[data-pressed] .wall {

@@ -15,7 +15,7 @@ const WORD = A.map((row, i) => row + "0" + T[i]);
 const [ROWS, COLS] = [WORD.length, WORD[0].length];
 const filled = (x: number, y: number) => WORD[x]?.[COLS - 1 - y] === "1";
 
-const [U, H, OX, OY] = [40, 0.55, 426, 72];
+const [U, H, OX, OY] = [36, 0.55, 420, 54];
 const at = (x: number, y: number, z = H) => `${(OX + (x - y) * U * 0.866).toFixed(1)},${(OY + (x + y) * U * 0.5 - z * U).toFixed(1)}`;
 const line = (a: string, b: string) => `M${a}L${b}`;
 
@@ -95,7 +95,7 @@ export function Cover() {
     <svg
       ref={svg}
       viewBox="0 0 748 400"
-      preserveAspectRatio="xMidYMin slice"
+      preserveAspectRatio="xMidYMin meet"
       aria-hidden="true"
       className="cover absolute inset-0 size-full cursor-pointer touch-manipulation select-none"
       fill="none"
