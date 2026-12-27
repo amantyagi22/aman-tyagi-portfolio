@@ -32,6 +32,7 @@ export const work: { name: string; about: string; hue: string; stat: string; hre
 export const jobs = [
   {
     company: "Delightree",
+    logo: "/logos/delightree.svg",
     role: "Senior Software Engineer",
     dates: "06.2025 - now",
     from: "2025-06",
@@ -50,6 +51,7 @@ export const jobs = [
   },
   {
     company: "Playo",
+    logo: "/logos/playo.png",
     role: "Software Engineer",
     dates: "09.2024 - 06.2025",
     from: "2024-09",
@@ -65,6 +67,7 @@ export const jobs = [
   },
   {
     company: "Teal India",
+    logo: "/logos/teal-india.svg",
     role: "Software Engineer",
     dates: "02.2023 - 08.2024",
     from: "2023-02",
