@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { play } from "@/lib/sound";
 
 export function ThemeButton() {
   const flip = () => {
+    play("click-soft", 0.3);
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     localStorage.theme = next;
@@ -109,7 +111,7 @@ const STROKES: [number, string][] = [
   [56, "298,516 480,462 650,420 900,368 1100,350 1212,350 1196,372"],
   [44, "1128,396 1152,392"],
 ];
-const [SPEED, LIFT] = [2.2, 90]; // pen speed in image pixels per millisecond, and the pause when it lifts
+const [SPEED, LIFT] = [3, 90]; // pen speed in image pixels per millisecond, and the pause when it lifts
 type Stroke = { width: number; points: string; at: number[][]; ms: number; wait: number };
 const PEN = STROKES.reduce<Stroke[]>((done, [width, points]) => {
   const at = points.split(" ").map((p) => p.split(",").map(Number));
@@ -121,6 +123,7 @@ const mix = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t, 
 
 const REST = [1250, 318]; // where the pen is put down when the signing is done
 const END = PEN.at(-1)!.wait + PEN.at(-1)!.ms;
+const SCRATCH = 2183; // length of the pen-scratch sound, in milliseconds
 
 /* Where the pen's tip is, `ms` after it started: on a stroke, in the air
    between two strokes, or on its way to rest once the last stroke is done. */
@@ -151,6 +154,7 @@ export function Signature({ className = "" }: { className?: string }) {
     el.dataset.on = "";
     cancelAnimationFrame(frame.current);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    play("pen-scratch", 0.13, SCRATCH / END); // stretched to last as long as the signing
     const from = performance.now();
     const move = (now: number) => {
       const ms = still ? Infinity : now - from;

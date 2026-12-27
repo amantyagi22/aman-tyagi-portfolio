@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { play } from "@/lib/sound";
 
 /* The drawing at the top: the letters A and T as flat slabs, seen from above
    and to one side the way a draughtsman would set them out. Built from two
@@ -46,21 +47,6 @@ const SLABS = Array.from({ length: ROWS * COLS }, (_, i) => [i % ROWS, Math.floo
   .map(([x, y]) => slab(x, y))
   .sort((a, b) => a.depth - b.depth);
 
-/* a short, dry tick, made on the spot so there is no sound file to load */
-let audio: AudioContext | undefined;
-function tick() {
-  audio ??= new AudioContext();
-  const [osc, gain, t] = [audio.createOscillator(), audio.createGain(), audio.currentTime];
-  osc.type = "square";
-  osc.frequency.setValueAtTime(1500, t);
-  osc.frequency.exponentialRampToValueAtTime(180, t + 0.05);
-  gain.gain.setValueAtTime(0.07, t);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
-  osc.connect(gain).connect(audio.destination);
-  osc.start(t);
-  osc.stop(t + 0.07);
-}
-
 // both strokes of a line: the plain one, and the coloured one that only shows near the pointer
 const Lines = ({ d }: { d: string }) => (
   <>
@@ -87,7 +73,7 @@ export function Cover() {
   }, []);
 
   const press = (down: boolean) => {
-    if (down) tick();
+    if (down) play("metal-click", 0.5);
     svg.current?.toggleAttribute("data-pressed", down);
   };
 
