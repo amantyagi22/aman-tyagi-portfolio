@@ -147,6 +147,11 @@
     opacity: 0;
   }
 
+  /* the big name is plotted in, square by square, from the left */
+  .wordmark[data-plot] .cell {
+    animation: plot 260ms calc(var(--x) * 22ms) both;
+  }
+
   /* the line under the name changes every few seconds */
   .flip {
     display: inline-block;
@@ -179,6 +184,9 @@
   }
 }
 
+@keyframes plot {
+  from { opacity: 0; translate: 0 0.5px; }
+}
 @keyframes flip {
   from { opacity: 0; translate: 0 0.5em; filter: blur(4px); }
 }
