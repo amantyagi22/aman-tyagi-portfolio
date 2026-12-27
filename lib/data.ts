@@ -17,59 +17,89 @@ const CAREER_START = new Date("2022-11-01");
 export const years = () =>
   `${Math.floor((Date.now() - CAREER_START.getTime()) / (365.25 * 24 * 60 * 60 * 1000))}+`;
 
-export interface Issue {
-  no: number;
-  company: string;
-  role: string;
-  dates: string;
-  feats: { what: string; result: string }[];
-}
+export type IconName = "pulse" | "doc" | "terminal" | "swap" | "bolt";
 
-export const issues: Issue[] = [
+export const work: { name: string; about: string; icon: IconName; tile: string; href?: string; stat?: string }[] = [
   {
-    no: 3,
-    company: "Delightree",
-    role: "Senior Software Engineer",
-    dates: "Jun 2025 to now",
-    feats: [
-      { what: "One list of everything assigned to you", result: "One query over 9 kinds of work, on web and mobile. 54 end-to-end tests." },
-      { what: "Integration platform", result: "5 live integrations. A new one takes 4 files, and the whole team builds them this way." },
-      { what: "Metrics for every tenant", result: "7+ kinds of metrics. One tenant's failure never blocks another's." },
-      { what: "Support ticketing, from nothing", result: "17 GraphQL APIs that route tickets and notify the right people." },
-      { what: "Sprint capacity planner", result: "An internal app live across the company, with 210 tests." },
-      { what: "Sign-in hardening", result: "Lockouts, single-use codes and clean logs across 3 services." },
-      { what: "Release integrator", result: "Reviewed and merged 50+ teammates' pull requests across 4 repositories." },
-    ],
+    name: "Launch-risk agent",
+    about: "An AI agent that predicts which store openings will slip, and ranks what is blocking them.",
+    icon: "pulse",
+    tile: "linear-gradient(140deg,#8fd3ff,#3b82f6)",
+    stat: "In beta",
   },
   {
-    no: 2,
-    company: "Playo",
-    role: "Software Engineer",
-    dates: "Sep 2024 to Jun 2025",
-    feats: [
-      { what: "The leaderboard", result: "4.5 seconds to 50 milliseconds. That was the chase." },
-      { what: "The chat migration", result: "600,000+ users, zero downtime. That was the train." },
-      { what: "Search near you", result: "4 seconds to under 1, by text and by distance together." },
-    ],
+    name: "RAG assistant",
+    about: "Answers from each company's own documents, with sources, and never from anyone else's.",
+    icon: "doc",
+    tile: "linear-gradient(140deg,#a7e9a0,#22a55b)",
+    stat: "In production",
   },
   {
-    no: 1,
-    company: "Teal India",
-    role: "Software Engineer",
-    dates: "Feb 2023 to Aug 2024",
-    feats: [
-      { what: "Documents that read themselves", result: "350+ legal reports a day. Hours of work down to minutes." },
-      { what: "Live dashboards", result: "Updates in under a second, across many servers." },
-    ],
+    name: "AI Debugging Simulator",
+    about: "Scores how you investigate a production incident, then an AI coach tells you what you missed.",
+    icon: "terminal",
+    tile: "linear-gradient(140deg,#3a3a3a,#111)",
+    href: links.play,
+  },
+  {
+    name: "Chat migration",
+    about: "600,000+ users moved between chat providers in under 50 minutes, with zero downtime.",
+    icon: "swap",
+    tile: "linear-gradient(140deg,#ffc58a,#f97316)",
+    stat: "600,000+ users",
+  },
+  {
+    name: "Leaderboard",
+    about: "A ranking page that took 4.5 seconds to open now takes 50 milliseconds.",
+    icon: "bolt",
+    tile: "linear-gradient(140deg,#ffe58a,#f5b301)",
+    stat: "90x faster",
   },
 ];
 
-export type Power = "Languages" | "Backend" | "AI" | "Data" | "Cloud";
+export const jobs = [
+  {
+    company: "Delightree",
+    role: "Senior Software Engineer",
+    dates: "Jun 2025 - Now",
+    about: "Building the AI and platform layer of a multi-tenant product for franchise businesses, and running releases across four repositories.",
+    points: [
+      "Took an AI launch-risk agent from my own proof of concept to beta, with 110+ tests",
+      "Built a production RAG assistant with two layers of tenant isolation and cited answers",
+      "Unified 9 kinds of work behind one GraphQL query for web and mobile, with 54 end-to-end tests",
+      "Shipped an integration platform with 5 live integrations, where a new provider takes 4 files",
+      "Hardened sign-in across 3 services and closed 3 more security gaps",
+      "Reviewed and merged 50+ teammates' pull requests as release integrator",
+    ],
+    tags: ["Python", "TypeScript", "GraphQL", "MongoDB", "AWS Bedrock", "Weaviate", "BigQuery"],
+  },
+  {
+    company: "Playo",
+    role: "Software Engineer",
+    dates: "Sep 2024 - Jun 2025",
+    about: "Backend for a sports app with a large, active community.",
+    points: [
+      "Rebuilt the leaderboard on a tiered Redis cache: 4.5 seconds down to 50 milliseconds",
+      "Moved search to MongoDB Atlas Search with distance queries: 4 seconds down to under 1",
+      "Migrated 600,000+ users from CometChat to SendBird in under 50 minutes, with zero downtime",
+    ],
+    tags: ["Node.js", "Redis", "MongoDB", "SendBird"],
+  },
+  {
+    company: "Teal India",
+    role: "Software Engineer",
+    dates: "Feb 2023 - Aug 2024",
+    about: "Tools that turn piles of property documents into legal reports.",
+    points: [
+      "Built a document-extraction framework behind 350+ legal reports a day, cutting hours to minutes",
+      "Shipped live analytics over Socket.io with updates in under a second",
+    ],
+    tags: ["Node.js", "MongoDB", "Socket.io"],
+  },
+];
 
-export const powers: { group: Power; names: string[] }[] = [
-  { group: "Languages", names: ["TypeScript", "Python", "JavaScript"] },
-  { group: "Backend", names: ["Node.js", "GraphQL", "FastAPI", "Express", "REST", "Zod", "React"] },
-  { group: "AI", names: ["RAG", "AI agents", "Vector search", "LLM evals", "MCP", "Bedrock", "LangChain", "LangGraph", "Langfuse"] },
-  { group: "Data", names: ["MongoDB", "Redis", "BigQuery", "Weaviate", "DynamoDB"] },
-  { group: "Cloud", names: ["AWS Lambda", "SQS", "EventBridge", "Docker", "GitHub Actions"] },
+export const skills = [
+  { group: "AI", names: ["RAG", "AI agents", "Hybrid search", "LLM evaluation", "MCP", "AWS Bedrock", "LangGraph", "Langfuse"] },
+  { group: "Backend", names: ["TypeScript", "Python", "Node.js", "GraphQL", "FastAPI", "REST", "React"] },
+  { group: "Data and cloud", names: ["MongoDB", "Redis", "BigQuery", "Weaviate", "AWS Lambda", "SQS", "Docker", "GitHub Actions"] },
 ];

@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Michroma } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 
-const display = Michroma({ variable: "--font-michroma", weight: "400", subsets: ["latin"] });
-const text = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const serif = Instrument_Serif({ variable: "--font-instrument", weight: "400", subsets: ["latin"] });
+const sans = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 const title = "Aman Tyagi - AI and Backend Engineer";
 const description =
-  "AI and backend engineer. Production RAG, LLM agents and backends that hold, told as one climb from the ground to orbit.";
+  "Senior Software Engineer building AI agents, RAG systems and the backends they run on. 600,000+ users migrated with zero downtime, a 90x faster leaderboard.";
 
 export const metadata: Metadata = {
   title,
@@ -18,11 +18,22 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#05080c" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf9f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#121211" },
+  ],
+};
+
+/* Set the theme before the first paint, so the page never flashes the wrong one */
+const THEME = `try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable} antialiased`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
+      </head>
       <body>{children}</body>
     </html>
   );

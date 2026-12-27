@@ -1,4 +1,4 @@
-import { links, powers } from "@/lib/data";
+import { links, skills } from "@/lib/data";
 
 /* schema.org Person, for search engines and AI answer engines */
 export const personJsonLd = {
@@ -12,7 +12,7 @@ export const personJsonLd = {
   address: { "@type": "PostalAddress", addressCountry: "IN" },
   email: `mailto:${links.email}`,
   sameAs: [links.github, links.linkedin],
-  knowsAbout: powers.flatMap((p) => p.names),
+  knowsAbout: skills.flatMap((s) => s.names),
 };
 
 /** JSON for a <script> tag: `<` escaped so content can never close the tag */
