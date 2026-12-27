@@ -11,7 +11,7 @@ export function IncidentRow({
   open?: boolean;
   incident: {
     title: string;
-    severity: "high" | "moderate";
+    outcome: string;
     impact: string;
     resolution: string;
     learning: string;
@@ -26,8 +26,8 @@ export function IncidentRow({
           <span className="tight text-[clamp(1.75rem,3.6vw,3.5rem)] text-balance md:col-span-8">
             {inc.title}
           </span>
-          <span className="font-semibold first-letter:uppercase max-md:row-start-2 md:col-span-2">
-            {inc.severity === "high" ? "High" : "Moderate"} severity
+          <span className="font-semibold max-md:row-start-2 md:col-span-2">
+            {inc.outcome}
           </span>
           <span aria-hidden="true" className="plus justify-self-end text-5xl leading-none font-light">
             +

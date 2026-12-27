@@ -17,6 +17,10 @@ const FACTS: { label: string; value: string }[] = [
     value: "Senior Software Engineer at Delightree",
   },
   {
+    label: "Looking for",
+    value: "SDE 2, AI engineer or backend roles, remote or in India",
+  },
+  {
     label: "Stack",
     value:
       "Node.js, TypeScript, Python, MongoDB, Redis, AWS, RAG and LLM agents",

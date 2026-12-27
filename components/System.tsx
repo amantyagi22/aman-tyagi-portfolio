@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { IncidentRow } from "@/components/IncidentRow";
+import { realWork } from "@/lib/data";
 import { DB_LIMIT, QUEUE_LIMIT, type Faults, type Sim } from "@/lib/sim";
 import {
   fixEverything,
@@ -15,7 +17,7 @@ import {
 } from "@/lib/system";
 
 const COPY = {
-  quiet: ["All quiet.", "Nobody is thinking about this system. That is the job."],
+  quiet: ["All quiet.", "Every white flash is a request getting through. Go on, break it."],
   holding: ["Still holding.", "It is built to survive one bad thing. Add another."],
   straining: ["Straining.", "Work is arriving faster than it gets done. Give it a moment."],
   down: ["It's down.", "Requests are being refused. Fix it and watch the backlog drain."],
@@ -308,10 +310,35 @@ export function Machine() {
   );
 }
 
+/* The same four failures in real work. The one the visitor has caused lights
+   up, so breaking the toy leads to the evidence. */
+export function RealWork() {
+  const { faults, sim } = useSystem();
+  const on = { ...faults, poison: sim.poison.length > 0 };
+  return (
+    <ul className="mt-10 grid border-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
+      {realWork.map((r) => (
+        <li
+          key={r.fault}
+          className={`-mt-0.5 -ml-0.5 flex flex-col border-t-2 border-l-2 border-ink p-4 md:p-5 ${on[r.fault] ? "on-ink" : ""}`}
+        >
+          <h3 className="tight text-2xl">{r.when}</h3>
+          <p className="mt-2 mb-4 leading-snug text-pretty">
+            <span className="font-semibold">{r.where}.</span> {r.did}
+          </p>
+          <Link href={r.href} className="link mt-auto self-start font-semibold">
+            {r.link}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* What went wrong, from the faults that were on during the outage */
 function postmortem({ seconds, causes }: Outage) {
   const base = {
-    severity: "high" as const,
+    outcome: `Down for ${secs(seconds)}`,
     resolution: `Down for ${secs(seconds)}, then fully recovered.`,
   };
   if (causes.cache && causes.workers)
@@ -353,8 +380,8 @@ export function YourIncident({ number }: { number: number }) {
   );
 }
 
-/* The leaderboard fix in real time: one bar takes the old load time, the
-   other the new one. */
+/* The leaderboard fix, to scale and in real time: both bars fill at the same
+   speed, so the new one is a sliver that is done at once. */
 export function Race({ beforeMs, afterMs }: { beforeMs: number; afterMs: number }) {
   const [run, setRun] = useState(0);
   return (
@@ -369,7 +396,10 @@ export function Race({ beforeMs, afterMs }: { beforeMs: number; afterMs: number 
             <span
               key={run}
               className="block h-full origin-left bg-ink"
-              style={run ? { animation: `fill ${r.ms}ms linear both` } : undefined}
+              style={{
+                width: `${(r.ms / beforeMs) * 100}%`,
+                animation: run ? `fill ${r.ms}ms linear both` : undefined,
+              }}
             />
           </span>
           <span className="display text-3xl max-md:col-start-2 md:text-right md:text-4xl">{r.text}</span>

@@ -11,9 +11,9 @@
 
 ## Case studies
 
-- [AI Debugging Simulator](https://www.amantyagi.me/work/debugging-simulator): scores how you investigate a production incident, with AI coaching. Public: https://debugging-simulator.vercel.app, https://github.com/amantyagi22/debugging-simulator
 - [Launch-risk agent](https://www.amantyagi.me/work/launch-risk-agent): Python agent on a nightly EventBridge, Lambda and SQS pipeline that predicts late openings and ranks blockers with Bedrock LLMs. Under NDA, described generically.
 - [Multi-tenant RAG assistant](https://www.amantyagi.me/work/rag-assistant): Weaviate hybrid search, Bedrock, two layers of tenant isolation, citation confidence floors and Langfuse tracing. Under NDA, described generically.
+- [AI Debugging Simulator](https://www.amantyagi.me/work/debugging-simulator): scores how you investigate a production incident, with AI coaching. Public: https://debugging-simulator.vercel.app, https://github.com/amantyagi22/debugging-simulator
 
 ## Experience
 

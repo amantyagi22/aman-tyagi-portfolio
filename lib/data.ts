@@ -25,8 +25,7 @@ export interface FocusArea {
   proof: string;
 }
 
-/* AI first, to match the headline. Four rows: the 90× stat above already
-   carries the leaderboard, so performance leans on the search win instead. */
+/* AI first, to match the headline. */
 export const focusAreas: FocusArea[] = [
   {
     label: "AI Agents",
@@ -51,16 +50,61 @@ export const focusAreas: FocusArea[] = [
    the fifth item orphaned itself on its own grid row. The zero-downtime claim
    still earns its place in INCIDENT-001, where the method backs it up. */
 export const scaleFacts: { value: string; label: string }[] = [
-  { value: "600k+", label: "records migrated" },
-  { value: "90×", label: "latency reduction" },
-  { value: "350+", label: "legal reports a day" },
-  { value: "17", label: "APIs, one domain" },
+  { value: "600k+", label: "users moved to a new chat provider, zero downtime" },
+  { value: "<1s", label: "to find places near you, down from 4 seconds" },
+  { value: "350+", label: "legal reports a day, no one touching them" },
+  { value: "17", label: "GraphQL APIs behind one support desk, built from nothing" },
+];
+
+/* What each failure in the simulation has to do with real work: shown under
+   the machine, and lit up while that failure is on. */
+export const realWork: {
+  fault: "spike" | "cache" | "workers" | "poison";
+  when: string;
+  where: string;
+  did: string;
+  href: string;
+  link: string;
+}[] = [
+  {
+    fault: "spike",
+    when: "Traffic spikes",
+    where: "Teal India",
+    did: "Live dashboards that stayed under a second as we added servers.",
+    href: "/#experience",
+    link: "See the role",
+  },
+  {
+    fault: "cache",
+    when: "The cache is gone",
+    where: "Playo",
+    did: "A leaderboard rebuilt its ranks on every load. I cached them: 4.5s to 50ms.",
+    href: "/#fast",
+    link: "Feel the difference",
+  },
+  {
+    fault: "workers",
+    when: "Workers fall behind",
+    where: "Delightree",
+    did: "I moved heavy analytics to background jobs, so users never wait on them.",
+    href: "/#experience",
+    link: "See the role",
+  },
+  {
+    fault: "poison",
+    when: "One job keeps failing",
+    where: "Delightree",
+    did: "In my launch-risk agent it gets set aside, so it can't sink the nightly run.",
+    href: "/work/launch-risk-agent",
+    link: "Read the case study",
+  },
 ];
 
 export interface Incident {
   id: string;
   title: string;
-  severity: "high" | "moderate";
+  /** the result in two or three words, shown before the row is opened */
+  outcome: string;
   impact: string;
   detection: string;
   timeline: string[];
@@ -81,7 +125,7 @@ export const incidents: Incident[] = [
   {
     id: "INCIDENT-001",
     title: "600,000 users, two chat providers, one cutover",
-    severity: "high",
+    outcome: "Zero downtime",
     impact:
       "Full messaging history migration, CometChat → SendBird, for every user on the platform.",
     detection:
@@ -99,7 +143,7 @@ export const incidents: Incident[] = [
   {
     id: "INCIDENT-002",
     title: "A leaderboard that took 4.5 seconds",
-    severity: "high",
+    outcome: "90x faster",
     impact:
       "The most-viewed screen in the product blocked for 4.5s on every load. Dense ranking over a growing player set, recomputed per request.",
     detection:
@@ -124,7 +168,7 @@ export const incidents: Incident[] = [
   {
     id: "INCIDENT-003",
     title: "Credentials in the log pipeline",
-    severity: "moderate",
+    outcome: "Zero secrets in logs",
     impact:
       "Application logs being shipped to an external aggregator included credential material that should never have left the process.",
     detection:

@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 /* Architecture diagrams as plain server-rendered SVG: boxes on a grid, arrows
    clipped to the box edges. Same vocabulary as the hero drawing (hairline
    strokes, elevated fills, mono captions) so it reads as part of the page,
@@ -40,6 +42,8 @@ function exit(n: DiagramNode, dx: number, dy: number, pad: number) {
 
 /* `bare` drops the caption, for the home page */
 export function Diagram({ spec, bare = false }: { spec: DiagramSpec; bare?: boolean }) {
+  // one per drawing: a shared id would take its colour from the first on the page
+  const arrow = useId();
   const byId = new Map(spec.nodes.map((n) => [n.id, n]));
 
   return (
@@ -56,7 +60,7 @@ export function Diagram({ spec, bare = false }: { spec: DiagramSpec; bare?: bool
         >
           <defs>
             <marker
-              id="arrow"
+              id={arrow}
               viewBox="0 0 8 8"
               refX="7"
               refY="4"
@@ -92,7 +96,7 @@ export function Diagram({ spec, bare = false }: { spec: DiagramSpec; bare?: bool
                   stroke="currentColor"
                   strokeWidth="1.5"
                   strokeDasharray={e.dashed ? "4 3" : undefined}
-                  markerEnd="url(#arrow)"
+                  markerEnd={`url(#${arrow})`}
                 />
                 {e.label ? (
                   <text

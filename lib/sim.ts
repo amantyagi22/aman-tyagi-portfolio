@@ -76,6 +76,7 @@ function serve(backlog: number, arriving: number, capacity: number, limit: numbe
 }
 
 export function step(s: Sim, f: Faults, dt: number): Sim {
+  if (dt <= 0) return s;
   const t = s.t + dt;
   const rps = ease(s.rps, f.spike ? SPIKE_RPS : BASE_RPS, dt, 1.5);
   // a lost cache is lost at once; a restored one has to warm up

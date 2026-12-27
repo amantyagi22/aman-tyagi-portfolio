@@ -15,6 +15,8 @@ export interface Section {
 export interface Project {
   slug: string;
   title: string;
+  /** what it does for someone, the big line on the home page */
+  headline: string;
   /** where and in what capacity */
   context: string;
   /** the one-sentence pitch, also the meta description */
@@ -35,147 +37,9 @@ const R = [30, 150, 270];
 
 export const projects: Project[] = [
   {
-    slug: "debugging-simulator",
-    title: "AI Debugging Simulator",
-    context: "Personal project, public",
-    summary:
-      "A practice ground for production debugging that scores how you investigate an incident, not just the answer you type, with AI coaching on what you missed.",
-    stack: ["React", "Vite", "Node.js", "Express", "MongoDB", "Gemini API"],
-    proof: [
-      { value: "2", label: "production-incident scenarios" },
-      { value: "5", label: "investigation actions per scenario" },
-      { value: "3", label: "scored sections: root cause, reasoning, fix" },
-    ],
-    live: "https://debugging-simulator.vercel.app",
-    repo: "https://github.com/amantyagi22/debugging-simulator",
-    diagram: {
-      width: 790,
-      height: 236,
-      caption:
-        "Fig. 2: the answer key never leaves the server; the LLM only writes feedback",
-      nodes: [
-        { id: "ui", label: "Browser", sub: "React + Vite", x: C[0], y: R[0] },
-        {
-          id: "api",
-          label: "Express API",
-          sub: "/scenarios, /submit",
-          x: C[1],
-          y: R[0],
-        },
-        {
-          id: "db",
-          label: "MongoDB",
-          sub: "scenarios, attempts",
-          x: C[2],
-          y: R[0],
-        },
-        {
-          id: "score",
-          label: "Scorer",
-          sub: "fuzzy match, penalties",
-          x: C[1],
-          y: R[1],
-          accent: true,
-        },
-        {
-          id: "llm",
-          label: "Gemini",
-          sub: "2.5 Flash, 2.0 fallback",
-          x: C[2],
-          y: R[1],
-        },
-        {
-          id: "static",
-          label: "Static message",
-          sub: "if both models fail",
-          x: C[3],
-          y: R[1],
-          dashed: true,
-        },
-      ],
-      edges: [
-        { from: "ui", to: "api" },
-        { from: "api", to: "db" },
-        { from: "api", to: "score", label: "diagnosis + actions" },
-        { from: "score", to: "llm" },
-        { from: "llm", to: "static", dashed: true },
-      ],
-    },
-    sections: [
-      {
-        title: "Problem",
-        body: [
-          "Debugging quizzes check whether you know the answer. Real incidents test something else: which signal you look at first, what you rule out, and whether you jump to a conclusion before the evidence is in.",
-          "The simulator trains and evaluates that investigation. You get a production incident, a set of things you can inspect, and a structured diagnosis to write.",
-        ],
-      },
-      {
-        title: "Success criteria",
-        body: [
-          "Score the investigation path, not just keywords: reward the optimal order of steps, penalize skipping a critical one, such as blaming the database without checking its indexes.",
-          "Tolerate typos and synonyms in written answers.",
-          "Keep the score deterministic, so the same attempt always gets the same number, even when the LLM is down.",
-          "Never ship the answer key to the browser.",
-        ],
-      },
-      {
-        title: "Approach",
-        steps: true,
-        body: [
-          "Each scenario is a MongoDB document: a problem statement, investigation actions with canned responses (logs, code, metrics, DB indexes, query explain), hints, the optimal path, required actions, expected keywords per section, and known wrong concepts.",
-          "The API strips the answer key fields before returning a scenario, so the client only ever sees the evidence.",
-          "The browser records every action taken and every hint used, then submits a diagnosis in three parts: root cause, reasoning, fix.",
-          "Each part is fuzzy-matched against its expected keywords (fuzzball partial ratio of 75 or more; two matches earn full marks), and the three are averaged.",
-          "Then the behavior adjustments: minus 10 per hint, minus 10 per skipped required action, minus 15 per wrong concept named, plus 10 for following the optimal path. The result is clamped to 0 to 100.",
-          "Only after the score is fixed does Gemini see the attempt and write two to four sentences of coaching, like a senior engineer reviewing the investigation.",
-        ],
-      },
-      { title: "Architecture", body: [] },
-      {
-        title: "Key tradeoffs",
-        body: [
-          "Deterministic score, LLM for feedback only. The number is reproducible and survives a model outage. The cost: the coaching cannot raise the score when the model spots a correct answer the keywords missed.",
-          "Fuzzy keyword matching over LLM grading. Cheap, instant and every penalty is explainable. The cost: it can be gamed by keyword stuffing, and a correct answer phrased in unexpected words scores low.",
-          "Canned evidence over a live sandbox. Every attempt sees the same logs and metrics, so scores are comparable. The cost: there is nothing to explore beyond the five prepared actions.",
-        ],
-      },
-      {
-        title: "Outcome",
-        body: [
-          "Live, with two scenarios: a memory leak in a data processor, and an API latency spike under load caused by a collection scan on a 2 million document collection.",
-        ],
-      },
-      {
-        title: "Known limits",
-        body: [
-          "Two scenarios is a demo, not a curriculum.",
-          "The optimal-path bonus compares steps in strict order, so a valid but different order earns nothing.",
-          "Attempts are anonymous and the API has no auth or rate limit, so the attempt data is not a reliable signal yet.",
-        ],
-      },
-      {
-        title: "Tests",
-        body: [
-          "No automated tests in the repository yet. The scorer is the first thing that needs them: it is pure, and every penalty rule is a one-line assertion.",
-        ],
-      },
-      {
-        title: "Deploy",
-        body: [
-          "Frontend on Vercel. The backend is a standalone Express service configured by two environment variables (MongoDB URI and Gemini API key), seeded with one script.",
-        ],
-      },
-      {
-        title: "Observability",
-        body: [
-          "Console logs only: model fallbacks and errors are logged, and the coaching degrades to a fixed message instead of failing the submission.",
-        ],
-      },
-    ],
-  },
-  {
     slug: "launch-risk-agent",
     title: "Launch-risk agent",
+    headline: "Spots late store openings before they are late.",
     context: "Delightree, under NDA",
     summary:
       "A Python agent that predicts which franchise openings will run late, ranks what is blocking them and drafts the follow-ups. Taken from my own prototype to beta.",
@@ -188,8 +52,8 @@ export const projects: Project[] = [
     ],
     proof: [
       { value: "110+", label: "tests" },
-      { value: "nightly", label: "scoring run, no one triggers it" },
-      { value: "POC to beta", label: "taken there by me" },
+      { value: "Nightly", label: "scoring run, no one triggers it" },
+      { value: "Beta", label: "taken there from my own prototype" },
     ],
     diagram: {
       width: 790,
@@ -309,14 +173,15 @@ export const projects: Project[] = [
   {
     slug: "rag-assistant",
     title: "Multi-tenant RAG assistant",
+    headline: "Answers from your documents, never another company's.",
     context: "Delightree, under NDA",
     summary:
       "Ask a question in plain English and get an answer from your own company's documents, with citations, and never from another tenant's.",
     stack: ["Python", "Weaviate", "AWS Bedrock", "Langfuse"],
     proof: [
       { value: "2", label: "layers of tenant isolation" },
-      { value: "hybrid", label: "keyword + vector retrieval" },
-      { value: "every call", label: "traced in Langfuse" },
+      { value: "Hybrid", label: "search: by keyword and by meaning" },
+      { value: "Every", label: "answer traced, so a bad one can be replayed" },
     ],
     diagram: {
       width: 790,
@@ -442,6 +307,146 @@ export const projects: Project[] = [
         title: "Observability",
         body: [
           "Langfuse traces every prompt, retrieval and response, so a bad answer can be replayed step by step.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "debugging-simulator",
+    title: "AI Debugging Simulator",
+    headline: "Practice the outage before you get paged.",
+    context: "Personal project, public",
+    summary:
+      "A practice ground for production debugging that scores how you investigate an incident, not just the answer you type, with AI coaching on what you missed.",
+    stack: ["React", "Vite", "Node.js", "Express", "MongoDB", "Gemini API"],
+    proof: [
+      { value: "0-100", label: "score, the same every time for the same attempt" },
+      { value: "-15", label: "for naming a wrong cause" },
+      { value: "Live", label: "to try now, with the code public" },
+    ],
+    live: "https://debugging-simulator.vercel.app",
+    repo: "https://github.com/amantyagi22/debugging-simulator",
+    diagram: {
+      width: 790,
+      height: 236,
+      caption:
+        "Fig. 2: the answer key never leaves the server; the LLM only writes feedback",
+      nodes: [
+        { id: "ui", label: "Browser", sub: "React + Vite", x: C[0], y: R[0] },
+        {
+          id: "api",
+          label: "Express API",
+          sub: "/scenarios, /submit",
+          x: C[1],
+          y: R[0],
+        },
+        {
+          id: "db",
+          label: "MongoDB",
+          sub: "scenarios, attempts",
+          x: C[2],
+          y: R[0],
+        },
+        {
+          id: "score",
+          label: "Scorer",
+          sub: "fuzzy match, penalties",
+          x: C[1],
+          y: R[1],
+          accent: true,
+        },
+        {
+          id: "llm",
+          label: "Gemini",
+          sub: "2.5 Flash, 2.0 fallback",
+          x: C[2],
+          y: R[1],
+        },
+        {
+          id: "static",
+          label: "Static message",
+          sub: "if both models fail",
+          x: C[3],
+          y: R[1],
+          dashed: true,
+        },
+      ],
+      edges: [
+        { from: "ui", to: "api" },
+        { from: "api", to: "db" },
+        { from: "api", to: "score", label: "diagnosis + actions" },
+        { from: "score", to: "llm" },
+        { from: "llm", to: "static", dashed: true },
+      ],
+    },
+    sections: [
+      {
+        title: "Problem",
+        body: [
+          "Debugging quizzes check whether you know the answer. Real incidents test something else: which signal you look at first, what you rule out, and whether you jump to a conclusion before the evidence is in.",
+          "The simulator trains and evaluates that investigation. You get a production incident, a set of things you can inspect, and a structured diagnosis to write.",
+        ],
+      },
+      {
+        title: "Success criteria",
+        body: [
+          "Score the investigation path, not just keywords: reward the optimal order of steps, penalize skipping a critical one, such as blaming the database without checking its indexes.",
+          "Tolerate typos and synonyms in written answers.",
+          "Keep the score deterministic, so the same attempt always gets the same number, even when the LLM is down.",
+          "Never ship the answer key to the browser.",
+        ],
+      },
+      {
+        title: "Approach",
+        steps: true,
+        body: [
+          "Each scenario is a MongoDB document: a problem statement, investigation actions with canned responses (logs, code, metrics, DB indexes, query explain), hints, the optimal path, required actions, expected keywords per section, and known wrong concepts.",
+          "The API strips the answer key fields before returning a scenario, so the client only ever sees the evidence.",
+          "The browser records every action taken and every hint used, then submits a diagnosis in three parts: root cause, reasoning, fix.",
+          "Each part is fuzzy-matched against its expected keywords (fuzzball partial ratio of 75 or more; two matches earn full marks), and the three are averaged.",
+          "Then the behavior adjustments: minus 10 per hint, minus 10 per skipped required action, minus 15 per wrong concept named, plus 10 for following the optimal path. The result is clamped to 0 to 100.",
+          "Only after the score is fixed does Gemini see the attempt and write two to four sentences of coaching, like a senior engineer reviewing the investigation.",
+        ],
+      },
+      { title: "Architecture", body: [] },
+      {
+        title: "Key tradeoffs",
+        body: [
+          "Deterministic score, LLM for feedback only. The number is reproducible and survives a model outage. The cost: the coaching cannot raise the score when the model spots a correct answer the keywords missed.",
+          "Fuzzy keyword matching over LLM grading. Cheap, instant and every penalty is explainable. The cost: it can be gamed by keyword stuffing, and a correct answer phrased in unexpected words scores low.",
+          "Canned evidence over a live sandbox. Every attempt sees the same logs and metrics, so scores are comparable. The cost: there is nothing to explore beyond the five prepared actions.",
+        ],
+      },
+      {
+        title: "Outcome",
+        body: [
+          "Live, with two scenarios: a memory leak in a data processor, and an API latency spike under load caused by a collection scan on a 2 million document collection.",
+        ],
+      },
+      {
+        title: "Known limits",
+        body: [
+          "Two scenarios is a demo, not a curriculum.",
+          "The optimal-path bonus compares steps in strict order, so a valid but different order earns nothing.",
+          "Attempts are anonymous and the API has no auth or rate limit, so the attempt data is not a reliable signal yet.",
+        ],
+      },
+      {
+        title: "Tests",
+        body: [
+          "No automated tests in the repository yet. The scorer is the first thing that needs them: it is pure, and every penalty rule is a one-line assertion.",
+        ],
+      },
+      {
+        title: "Deploy",
+        body: [
+          "Frontend on Vercel. The backend is a standalone Express service configured by two environment variables (MongoDB URI and Gemini API key), seeded with one script.",
+        ],
+      },
+      {
+        title: "Observability",
+        body: [
+          "Console logs only: model fallbacks and errors are logged, and the coaching degrades to a fixed message instead of failing the submission.",
         ],
       },
     ],
