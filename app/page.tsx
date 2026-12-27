@@ -18,9 +18,9 @@ function Heading({ children, count }: { children: string; count?: number }) {
   );
 }
 
-function Fact({ icon, children }: { icon: IconKey; children: React.ReactNode }) {
+function Fact({ icon, children, className = "" }: { icon: IconKey; children: React.ReactNode; className?: string }) {
   return (
-    <li className="flex items-center gap-4">
+    <li className={`flex items-center gap-4 ${className}`}>
       <span className="box box-soft size-6">
         <Icon name={icon} className="size-3.5" />
       </span>
@@ -144,10 +144,14 @@ export default function Home() {
 
         <section className="rule relative">
           <ul className="relative grid gap-x-8 gap-y-2.5 p-4 font-mono text-[13px] sm:grid-cols-2 sm:before:absolute sm:before:inset-y-0 sm:before:left-1/2 sm:before:border-l sm:before:border-dashed sm:before:border-line">
-            <Fact icon="code">Senior Software Engineer <span className="font-medium text-accent">@Delightree</span></Fact>
-            <Fact icon="clock"><Clock /></Fact>
+            <Fact icon="code" className="sm:col-span-2">Senior Software Engineer <span className="font-medium text-accent">@Delightree</span></Fact>
             <Fact icon="pin">Gurgaon, India</Fact>
+            <Fact icon="clock"><Clock /></Fact>
             <Fact icon="mail"><a href={`mailto:${links.email}`} className="link break-all">{links.email}</a></Fact>
+            <Fact icon="briefcase">
+              <span className="mr-2 inline-block size-1.5 rounded-full bg-[#2fa36b] align-middle" />
+              Open to offers
+            </Fact>
           </ul>
         </section>
         <section className="rule relative flex flex-wrap items-center gap-2 p-4">
@@ -157,10 +161,6 @@ export default function Home() {
               <Icon name={r.icon} className="size-5" />
             </a>
           ))}
-          <p className="ml-auto flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-[13px]">
-            <span className="size-1.5 rounded-full bg-[#2fa36b]" />
-            Open to offers
-          </p>
         </section>
         <Hatch />
 
