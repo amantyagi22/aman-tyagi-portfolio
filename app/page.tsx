@@ -149,10 +149,9 @@ export default function Home() {
             <Fact icon="pin">Bangalore, India</Fact>
             <Fact icon="briefcase">
               <span className="mr-2 inline-block size-1.5 rounded-full bg-[#2fa36b] align-middle" />
-              Open to SDE 2, AI and backend roles
+              Open to offers
             </Fact>
             <Fact icon="mail"><a href={`mailto:${links.email}`} className="link break-all">{links.email}</a></Fact>
-            <Fact icon="eye">Visitor no. <span className="font-medium text-accent"><Visitor /></span></Fact>
           </ul>
         </section>
         <section className="rule relative flex gap-2 p-4">
@@ -301,7 +300,7 @@ export default function Home() {
           <Spec label="Status" className="col-span-2">
             <p>
               <span className="mr-2 inline-block size-1.5 rounded-full bg-[#2fa36b] align-middle" />
-              Open to SDE 2, AI and backend roles
+              Open to offers
             </p>
             <p className="text-muted">Bangalore, India. Remote is fine.</p>
           </Spec>
