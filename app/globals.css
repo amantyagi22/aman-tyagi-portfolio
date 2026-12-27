@@ -129,6 +129,21 @@
     white-space: nowrap;
   }
 
+  /* pressing the drawing flattens the slabs: tops drop, walls go */
+  .cover .top {
+    transition: translate 220ms cubic-bezier(0.3, 1.7, 0.5, 1);
+  }
+  .cover .wall {
+    transition: opacity 120ms;
+  }
+  .cover[data-pressed] .top {
+    translate: 0 22px;
+    transition-duration: 70ms;
+  }
+  .cover[data-pressed] .wall {
+    opacity: 0;
+  }
+
   details::details-content {
     block-size: 0;
     overflow: clip;

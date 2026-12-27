@@ -2,8 +2,10 @@ import Image from "next/image";
 import { Cover, Mark } from "@/components/Cover";
 import { Icon, type IconKey } from "@/components/Icon";
 import { Clock, ThemeButton } from "@/components/Live";
+import { Wordmark } from "@/components/Wordmark";
 import { jobs, links, numbers, skills, work, years } from "@/lib/data";
 import { jsonLd, personJsonLd } from "@/lib/seo";
+import pkg from "../package.json";
 
 const out = { target: "_blank", rel: "noopener" };
 
@@ -41,6 +43,24 @@ function Note({ children, side, className }: { children: React.ReactNode; side: 
   );
 }
 
+/* The foot of the sheet: who made it, from what, and when */
+const BUILD = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";
+const BUILT = new Date().toISOString().slice(0, 10);
+const version = (name: keyof typeof pkg.dependencies | keyof typeof pkg.devDependencies) =>
+  `${name}@${({ ...pkg.dependencies, ...pkg.devDependencies })[name].replace(/^[\^~]/, "")}`;
+
+function Spec({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
+  return (
+    <div className={`bg-bg p-4 ${className}`}>
+      <dt className="text-[10px] tracking-widest text-faint uppercase">{label}</dt>
+      <dd className="mt-1.5 space-y-1">{children}</dd>
+    </div>
+  );
+}
+
+const VERIFIED =
+  "M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z";
+
 const REACH = [
   { label: "GitHub", icon: "github", href: links.github },
   { label: "LinkedIn", icon: "linkedin", href: links.linkedin },
@@ -49,6 +69,7 @@ const REACH = [
 
 export default function Home() {
   return (
+    <>
     <div id="top" className="mx-auto max-w-[748px] border-x border-line">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd) }} />
       <a href="#experience" className="tag sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Skip to experience</a>
@@ -68,16 +89,22 @@ export default function Home() {
       <main>
         <section className="rule relative h-[clamp(300px,53.5vw,400px)]">
           <Cover />
-          <div className="absolute inset-x-0 bottom-0 flex items-end">
-            <div className="relative flex-none border-t border-r border-line bg-bg">
-              <Image src="/aman.webp" alt="Pixel-art portrait of Aman Tyagi wearing headphones" width={432} height={432} unoptimized priority className="size-28 sm:size-40" />
+          <Note side="right" className="top-[45%]">follows your cursor,<br />press for a click</Note>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end">
+            <div className="relative flex-none">
+              <Image src="/aman.webp" alt="Pixel-art portrait of Aman Tyagi wearing headphones" width={432} height={432} unoptimized priority className="size-28 rounded-full border border-fg/70 bg-bg sm:size-40" />
               <p aria-hidden="true" className="absolute inset-y-0 right-full mr-4 flex w-4 items-center justify-center border-y border-faint font-mono text-[10px] text-faint max-xl:hidden">
                 <span className="absolute inset-y-0 left-1/2 w-px bg-faint" />
-                <span className="relative -rotate-90 bg-bg px-1">160</span>
+                <span className="relative -rotate-90 bg-bg px-1">Ø160</span>
               </p>
             </div>
             <div className="min-w-0 flex-1 bg-bg/80">
-              <h1 className="border-t border-line px-4 py-1 text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-3xl">Aman Tyagi</h1>
+              <h1 className="flex items-center gap-2 border-t border-line px-4 py-1 text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-3xl">
+                Aman Tyagi
+                <svg viewBox="0 0 24 24" role="img" aria-label="Verified" className="size-5 flex-none text-[#1d8cf0]" fill="currentColor">
+                  <path d={VERIFIED} />
+                </svg>
+              </h1>
               <p className="border-t border-line px-4 py-2 font-mono text-[13px] text-muted">AI agents, and the backends that keep them standing.</p>
             </div>
           </div>
@@ -226,15 +253,51 @@ export default function Home() {
         <Hatch />
       </main>
 
-      <footer id="contact" className="rule px-4 py-8 text-center">
-        <p className="text-xl font-semibold tracking-tight">Have a role or a hard backend problem?</p>
-        <a href={`mailto:${links.email}`} className="link mt-2 inline-block font-mono text-sm">{links.email}</a>
-        <p className="mt-6 flex justify-center gap-5 font-mono text-xs text-muted">
-          <a href={links.github} {...out} className="hover:text-accent">GitHub</a>
-          <a href={links.linkedin} {...out} className="hover:text-accent">LinkedIn</a>
-          <a href={links.play} {...out} className="hover:text-accent">Simulator</a>
+      <footer id="contact">
+        <div className="rule px-4 py-8 text-center">
+          <p className="text-xl font-semibold tracking-tight">Have a role or a hard backend problem?</p>
+          <a href={`mailto:${links.email}`} className="link mt-2 inline-block font-mono text-sm">{links.email}</a>
+        </div>
+        <Hatch />
+        <p className="rule flex flex-wrap gap-x-4 px-4 py-2.5 text-sm">
+          <span className="font-medium">amantyagi.me</span>
+          <span className="text-muted">A portfolio, drawn up like a spec sheet.</span>
         </p>
+        <dl className="rule grid grid-cols-2 gap-px bg-line pt-px font-mono text-[13px] sm:grid-cols-4">
+          <Spec label="Crafted by"><a href={links.github} {...out} className="link">@amantyagi22</a></Spec>
+          <Spec label="Build">{BUILD}</Spec>
+          <Spec label="Build date">{BUILT}</Spec>
+          <Spec label="Typeface">Geist</Spec>
+          <Spec label="Stack" className="col-span-2">
+            <p>{version("next")}</p>
+            <p>{version("react")}</p>
+            <p>{version("tailwindcss")}</p>
+          </Spec>
+          <Spec label="Local time"><Clock /></Spec>
+          <Spec label="For agents">
+            <p><a href="/llms.txt" className="link">llms.txt</a></p>
+            <p><a href="/sitemap.xml" className="link">sitemap.xml</a></p>
+          </Spec>
+          <Spec label="Status" className="col-span-2">
+            <p>
+              <span className="mr-2 inline-block size-1.5 rounded-full bg-[#2fa36b] align-middle" />
+              Open to SDE 2, AI and backend roles
+            </p>
+            <p className="text-muted">Bangalore, India. Remote is fine.</p>
+          </Spec>
+          <Spec label="Social">
+            <p><a href={links.github} {...out} className="link">GitHub</a></p>
+            <p><a href={links.linkedin} {...out} className="link">LinkedIn</a></p>
+            <p><a href={links.play} {...out} className="link">Simulator</a></p>
+          </Spec>
+          <Spec label="Approved by">
+            <p aria-hidden="true" className="-rotate-3 border-b border-line pt-3 pb-1 font-hand text-3xl leading-none text-accent">Aman T.</p>
+            <p className="font-sans text-sm font-medium tracking-wide uppercase">Aman Tyagi</p>
+          </Spec>
+        </dl>
       </footer>
     </div>
+    <Wordmark />
+    </>
   );
 }
