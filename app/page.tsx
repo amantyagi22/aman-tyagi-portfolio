@@ -1,10 +1,11 @@
 import { PageShell } from "@/components/Page";
+import { SectionNav } from "@/components/Chrome";
 import {
-  Experience,
+  Career,
   Fast,
   Hero,
-  Hood,
   Incidents,
+  Live,
   SelectedWork,
   Stack,
 } from "@/components/Sections";
@@ -19,11 +20,12 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd) }}
       />
+      <SectionNav />
       <Hero />
-      <Hood />
       <SelectedWork />
+      <Live />
       <Fast />
-      <Experience />
+      <Career />
       <Incidents />
       <Stack />
     </PageShell>

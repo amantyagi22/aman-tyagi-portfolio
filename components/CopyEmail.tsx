@@ -27,7 +27,7 @@ export function CopyEmail({
           setTimeout(() => setCopied(false), 1600);
         });
       }}
-      className={`inline-flex items-center gap-2 ${className}`}
+      className={`btn ${className}`}
     >
       <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5">
         {copied ? (

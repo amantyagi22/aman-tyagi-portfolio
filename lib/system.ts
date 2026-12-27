@@ -12,9 +12,9 @@ import {
   type Status,
 } from "@/lib/sim";
 
-/* The one running system behind the whole site. The name in the hero, the
-   diagram, the page colour and the incident list all read from it, and it
-   survives moving between pages. */
+/* The one running system behind the whole site. The weather in the banner, the
+   live grid and the incident list all read from it, and it survives moving
+   between pages. */
 
 export interface Outage {
   seconds: number;
@@ -109,6 +109,14 @@ export function fixEverything() {
   now = { ...now, faults: NO_FAULTS };
   wake();
 }
+/** The switch in the top bar: an outage on, everything fixed off. */
+export function setStorm(on: boolean) {
+  now = { ...now, faults: on ? { spike: true, cache: true, workers: false } : NO_FAULTS };
+  wake();
+}
+/** The current state, for code that draws outside React. */
+export const peek = () => now;
+
 export function sendPoison() {
   now = { ...now, sim: addPoison(now.sim) };
   wake();

@@ -19,29 +19,23 @@ export function IncidentRow({
   children?: React.ReactNode;
 }) {
   return (
-    <li id={id} className="border-t-2 border-ink last:border-b-2">
-      <details open={open} className="group open:bg-white">
-        <summary className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 px-4 py-6 hover:bg-white md:grid-cols-12 md:gap-8 md:px-8 md:py-8">
-          <span className="display hidden text-4xl tabular-nums md:col-span-1 md:block">{number}</span>
-          <span className="tight text-[clamp(1.75rem,3.6vw,3.5rem)] text-balance md:col-span-8">
-            {inc.title}
+    <li id={id} className="border-t border-line first:border-t-0">
+      <details open={open} className="group">
+        <summary className="flex items-center gap-3 px-4 py-3.5 hover:bg-soft">
+          <span className="w-4 shrink-0 text-sm text-mute tabular-nums">{number}</span>
+          <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
+            <span className="block font-medium text-ink">{inc.title}</span>
+            <span className="block shrink-0 text-sm text-mute">{inc.outcome}</span>
           </span>
-          <span className="font-semibold max-md:row-start-2 md:col-span-2">
-            {inc.outcome}
-          </span>
-          <span aria-hidden="true" className="plus justify-self-end text-5xl leading-none font-light">
+          <span aria-hidden="true" className="plus text-xl leading-none font-light text-mute">
             +
           </span>
         </summary>
-        <div className="grid gap-6 px-4 pb-10 md:grid-cols-12 md:gap-8 md:px-8 md:pb-14">
-          <p className="display text-[clamp(1.75rem,3vw,3rem)] text-balance md:col-span-6 md:col-start-2">
-            {inc.resolution}
-          </p>
-          <div className="max-w-[56ch] space-y-4 text-lg leading-relaxed md:col-span-5">
-            <p>{inc.impact}</p>
-            <p className="font-semibold">{inc.learning}</p>
-            {children}
-          </div>
+        <div className="space-y-2.5 px-4 pb-5 sm:pl-11">
+          <p>{inc.impact}</p>
+          <p className="font-medium text-ink">{inc.resolution}</p>
+          <p>{inc.learning}</p>
+          {children}
         </div>
       </details>
     </li>

@@ -40,21 +40,20 @@ function exit(n: DiagramNode, dx: number, dy: number, pad: number) {
   return { x: n.x + W / 2 + dx * t, y: n.y + H / 2 + dy * t };
 }
 
-/* `bare` drops the caption, for the home page */
-export function Diagram({ spec, bare = false }: { spec: DiagramSpec; bare?: boolean }) {
+export function Diagram({ spec }: { spec: DiagramSpec }) {
   // one per drawing: a shared id would take its colour from the first on the page
   const arrow = useId();
   const byId = new Map(spec.nodes.map((n) => [n.id, n]));
 
   return (
-    <figure className="-mx-4 sm:mx-0">
+    <figure className="my-2">
       {/* below ~560px the text would shrink past legible, so the drawing
           keeps its size and scrolls; the steps beside it carry the same
           content as prose */}
-      <div className="overflow-x-auto px-4 sm:px-0">
+      <div className="card overflow-x-auto p-4">
         <svg
           viewBox={`0 0 ${spec.width} ${spec.height}`}
-          className="block w-full min-w-[560px] "
+          className="block w-full min-w-[560px] text-ink"
           role="img"
           aria-label={spec.caption}
         >
@@ -124,6 +123,7 @@ export function Diagram({ spec, bare = false }: { spec: DiagramSpec; bare?: bool
                 y={n.y}
                 width={W}
                 height={H}
+                rx="9"
                 fill={n.accent ? "currentColor" : "var(--panel)"}
                 stroke="currentColor"
                 strokeWidth="1.5"
@@ -152,9 +152,7 @@ export function Diagram({ spec, bare = false }: { spec: DiagramSpec; bare?: bool
           ))}
         </svg>
       </div>
-      {bare ? null : (
-        <figcaption className="mt-3 mb-8 px-4 sm:px-0">{spec.caption}</figcaption>
-      )}
+      <figcaption className="mt-2 mb-5 text-xs text-mute">{spec.caption}</figcaption>
     </figure>
   );
 }

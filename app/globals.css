@@ -1,174 +1,267 @@
 @import "tailwindcss";
 
-/* The page is a status light: --ground is sky while the system is healthy,
-   yellow while it strains, red while it is down. lib/system.ts sets
-   data-health on <html>. Ink reads on all three. */
-@property --ground {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #b9d4ff;
-}
 :root {
-  --ground: #b9d4ff;
-  --ink: #2b0710;
-  transition: --ground 500ms ease-out;
+  color-scheme: light;
+  --ground: #f8f9f3;
+  --panel: #fefefd;
+  --ink: #0c0c0e;
+  --body: #46464e;
+  --mute: #66666f;
+  --line: #e6e6e4;
+  --soft: #f1f1ef;
+  --hatch: #e9e9e6;
+  --note: #44444c;
+  --blue: #1d63e0;
+  --red: #cf3a2b;
+  --lift: 0 0 0 1px rgb(10 10 11 / 0.09), 0 1px 2px rgb(0 0 0 / 0.06), 0 3px 8px -2px rgb(0 0 0 / 0.05);
 }
-:root[data-health="strain"] {
-  --ground: #ffd23f;
-}
-:root[data-health="down"] {
-  --ground: #ff5b45;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #121317;
+  --panel: #19191a;
+  --ink: #f4f4f5;
+  --body: #b9b9c0;
+  --mute: #9b9ba4;
+  --line: #2d2d30;
+  --soft: #262628;
+  --hatch: #242426;
+  --note: #b9b9c0;
+  --blue: #74a7ff;
+  --red: #ff8273;
+  --lift: 0 0 0 1px rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.4);
 }
 
 @theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
   --color-ground: var(--ground);
+  --color-panel: var(--panel);
   --color-ink: var(--ink);
-  --font-sans: var(--font-archivo);
+  --color-body: var(--body);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
 }
 
-html {
-  --panel: var(--ground);
-  scroll-padding-top: 3.375rem;
-}
-body {
-  background: var(--ground);
-  color: var(--ink);
-}
-::selection {
-  background: var(--ink);
-  color: var(--ground);
-}
-:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-}
-summary {
-  cursor: pointer;
-  list-style: none;
-}
-summary::-webkit-details-marker {
-  display: none;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 3.25rem;
+    background: var(--ground);
+  }
+  body {
+    color: var(--body);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  button:not(:disabled), summary {
+    cursor: pointer;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #bcd6ff;
+    color: #0c0c0e;
+  }
 }
 
 @layer components {
-  /* A surface sets its own ground and ink; everything on it follows */
-  .on-ink {
-    --panel: var(--ink);
-    background: var(--ink);
-    color: var(--ground);
+  .hatch {
+    background: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 4px) var(--panel);
   }
-  .on-white {
-    --panel: #fff;
-    background: #fff;
-    color: var(--ink);
+  .card {
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: var(--lift);
   }
-
-  /* One family, Archivo, from 62% to 125% wide */
-  .display {
-    font-weight: 800;
-    font-stretch: 125%;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
-  }
-  .tight {
-    font-weight: 700;
-    font-stretch: 75%;
-    letter-spacing: -0.015em;
-    line-height: 1.02;
-  }
-  .link {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
-  }
-  .link:hover {
-    text-decoration-thickness: 4px;
-  }
-
-  .btn {
+  .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    min-height: 2.75rem;
-    border: 2px solid currentColor;
-    padding: 0.5rem 1rem;
-    font-weight: 600;
-    line-height: 1.1;
-    text-align: left;
+    gap: 0.4rem;
+    border-radius: 7px;
+    background: var(--soft);
+    padding: 0.2rem 0.55rem;
+    font-size: 0.8125rem;
+    color: var(--body);
   }
-  .btn:hover,
-  .btn[aria-pressed="true"],
-  .btn-solid {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--ground);
-  }
-  .on-ink .btn:hover,
-  .on-ink .btn-solid {
-    background: var(--ground);
-    border-color: var(--ground);
+  .link {
     color: var(--ink);
-  }
-  .btn-solid:hover {
     text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 10px;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--ink);
+    background: linear-gradient(#fff, #f5f5f7);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(0 0 0 / 0.04), var(--lift);
+    transition: transform 120ms ease-out, filter 120ms;
+  }
+  [data-theme="dark"] .btn {
+    background: var(--soft);
+    box-shadow: var(--lift);
+  }
+  .btn:hover {
+    filter: brightness(0.97);
+  }
+  [data-theme="dark"] .btn:hover {
+    filter: brightness(1.15);
   }
   .btn:active {
-    transform: translateY(2px);
+    transform: scale(0.97);
   }
-  .btn:disabled {
-    opacity: 0.35;
-    pointer-events: none;
+  .btn[aria-pressed="true"],
+  [data-theme] .btn-solid,
+  .btn-solid {
+    color: #fff;
+    background: linear-gradient(#2b2b30, #111113);
+    box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.22), inset 0 -1px 0.5px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(10 10 11 / 0.92), 0 5px 14px -3px rgb(0 0 0 / 0.22);
+  }
+  .btn-solid:hover {
+    filter: brightness(1.25);
+  }
+  [data-theme="dark"] .btn-solid {
+    color: #0c0c0e;
+    background: linear-gradient(#fff, #dcdce0);
+    box-shadow: inset 0 -1px 0.5px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(255 255 255 / 0.5);
+  }
+  [data-theme] .btn[aria-pressed="true"],
+  [data-theme] .btn-alarm {
+    color: #fff;
+    background: linear-gradient(#d9493a, #b52a1d);
+    box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.35), 0 0 0 1px #96200f, 0 5px 14px -3px rgb(181 42 29 / 0.4);
+  }
+  [data-theme] .btn-blue {
+    color: #fff;
+    background: linear-gradient(#2479cf, #0a5cb0);
+    box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.35), inset 0 -1px 0.5px rgb(0 0 0 / 0.2), 0 0 0 1px #054896, 0 5px 14px -3px rgb(10 102 194 / 0.4);
+  }
+
+  /* frames of the shader in components/Scene.tsx, until it draws */
+  .scene {
+    overflow: hidden;
+    background: url(/scene-day.webp) center / cover;
+  }
+  [data-theme="dark"] .scene {
+    background-image: url(/scene-night.webp);
+  }
+  .scene-dusk {
+    background-image: url(/scene-dusk.webp);
+  }
+  .scene canvas {
+    opacity: 0;
+    transition: opacity 500ms;
+  }
+  .scene canvas[data-ready] {
+    opacity: 1;
+  }
+
+  /* the live grid: idle, four greens, amber, red */
+  .cell { background: var(--soft); border-radius: 28%; transition: background 200ms; }
+  .cell[data-v="1"] { background: #bdf0d5; }
+  .cell[data-v="2"] { background: #6fe0ab; }
+  .cell[data-v="3"] { background: #2fc588; }
+  .cell[data-v="4"] { background: #0b8a5a; }
+  .cell[data-v="5"] { background: #f5b83d; }
+  .cell[data-v="6"] { background: #de4534; }
+  [data-theme="dark"] .cell[data-v="1"] { background: #143d2c; }
+  [data-theme="dark"] .cell[data-v="2"] { background: #17694a; }
+  [data-theme="dark"] .cell[data-v="3"] { background: #1f9d6b; }
+  [data-theme="dark"] .cell[data-v="4"] { background: #4ade9f; }
+
+  .ink-draw path {
+    stroke-dasharray: 1;
+    animation: draw 700ms 500ms cubic-bezier(0.5, 0, 0.2, 1) backwards;
+  }
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .marquee > div {
+    animation: slide 46s linear infinite;
+  }
+  .marquee:hover > div,
+  .marquee:focus-within > div {
+    animation-play-state: paused;
+  }
+  .sign {
+    animation: write linear both;
+    animation-timeline: view();
+    animation-range: entry 60% cover 40%;
+  }
+  .rain {
+    opacity: 0;
+    transition: opacity 1.2s;
+    background: repeating-linear-gradient(101deg, transparent 0 46px, color-mix(in srgb, var(--ink) 16%, transparent) 46px 47px, transparent 47px 71px);
+    mask-image: repeating-linear-gradient(181deg, #000 0 22px, transparent 40px 90px);
+  }
+  [data-health="down"] .rain {
+    opacity: 1;
+    animation: fall 500ms linear infinite;
+  }
+  .pop {
+    animation: pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  details[open] .plus {
+    transform: rotate(45deg);
+  }
+  .plus {
+    transition: transform 200ms;
   }
 }
 
-.plus {
-  transition: transform 200ms ease-out;
-}
-details[open] .plus {
-  transform: rotate(45deg);
-}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+@keyframes fall { to { mask-position: -2px 90px; } }
+@keyframes pop { from { opacity: 0; transform: translateY(5px); } }
+@keyframes fill { from { transform: scaleX(0); } }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
-  /* section headings stretch from condensed to wide as they scroll in */
-  @supports (animation-timeline: view()) {
-    .stretch {
-      animation: stretch linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-    @keyframes stretch {
-      from {
-        font-stretch: 62%;
-      }
-    }
-  }
-}
-
-/* The latency race runs in real time: the durations are the content */
-@keyframes fill {
-  from {
-    transform: scaleX(0);
-  }
+  .marquee { overflow-x: auto; }
 }
 
 @media print {
-  @page {
-    margin: 14mm;
-  }
-  :root {
-    --ground: #fff !important;
-    transition: none;
-  }
-  .no-print {
-    display: none !important;
-  }
-  html {
+  :root, :root[data-theme="dark"] {
     font-size: 12px;
+    --ground: #fff;
+    --panel: #fff;
+    --ink: #000;
+    --body: #222;
+    --mute: #444;
   }
+  .no-print { display: none !important; }
   /* tight or kerned spaces vanish when a parser extracts the PDF's text,
      which turns "Teal India" into "TealIndia" */
   * {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageHeader, PageShell, wrap } from "@/components/Page";
+import { PageHeader, PageShell, Section } from "@/components/Page";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -70,25 +70,27 @@ export default function HowIBuildPage() {
         lede="Six rules for shipping LLM features, each one in use in a case study."
       />
 
-      <ol className={wrap}>
-        {PRACTICES.map((p, i) => (
-          <li key={p.rule} className="grid gap-4 border-t-2 border-ink py-8 md:grid-cols-12 md:gap-8 md:py-12">
-            <span className="display text-5xl md:col-span-2 md:text-7xl">{i + 1}</span>
-            <p className="tight text-[clamp(1.75rem,3.4vw,3.25rem)] text-balance md:col-span-5">{p.rule}</p>
-            <div className="md:col-span-5">
-              <p className="max-w-[56ch] text-lg leading-relaxed">{p.detail}</p>
-              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
-                <span>In use:</span>
-                {p.where.map((w) => (
-                  <Link key={w.href} href={w.href} className="link">
-                    {w.label}
-                  </Link>
-                ))}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <Section title="The rules">
+        <ol>
+          {PRACTICES.map((p, i) => (
+            <li key={p.rule} className="grid grid-cols-[1.75rem_1fr] border-t border-line py-5 first:border-t-0 first:pt-0">
+              <span className="text-mute tabular-nums">{i + 1}</span>
+              <div>
+                <h3 className="text-[1.0625rem]">{p.rule}</h3>
+                <p className="mt-1">{p.detail}</p>
+                <p className="mt-2.5 flex flex-wrap items-center gap-1.5 text-sm text-mute">
+                  In use:
+                  {p.where.map((w) => (
+                    <Link key={w.href} href={w.href} className="chip hover:text-ink">
+                      {w.label}
+                    </Link>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
     </PageShell>
   );
 }

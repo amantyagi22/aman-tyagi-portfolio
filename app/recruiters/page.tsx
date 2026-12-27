@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageHeader, PageShell, SocialIcons, wrap } from "@/components/Page";
+import { Actions, PageHeader, PageShell, Section } from "@/components/Page";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -52,31 +52,35 @@ export default function RecruitersPage() {
       <PageHeader
         title="For recruiters"
         lede="Backend and AI engineer with production RAG, LLM agents and multi-tenant systems behind me."
-        aside={<SocialIcons />}
-      />
+      >
+        <div className="mt-5">
+          <Actions />
+        </div>
+      </PageHeader>
 
-      <ul className="on-ink">
-        {PROOF.map((p) => (
-          <li key={p.href} className="border-b-2 border-current last:border-b-0">
-            <Link
-              href={p.href}
-              className={`${wrap} grid items-center gap-2 py-8 hover:bg-white hover:text-ink md:grid-cols-12 md:gap-8 md:py-10`}
-            >
-              <span className="display text-[clamp(3rem,8.5vw,9rem)] md:col-span-7">{p.value}</span>
-              <span className="tight text-2xl md:col-span-5 md:text-3xl">{p.label}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <Section title="At a glance">
+        <dl>
+          {FACTS.map((f) => (
+            <div key={f.label} className="grid gap-x-4 border-t border-line py-3 first:border-t-0 first:pt-0 sm:grid-cols-[8.5rem_1fr]">
+              <dt className="text-mute">{f.label}</dt>
+              <dd className="font-medium text-ink">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
-      <dl className={`${wrap} mt-16 md:mt-24`}>
-        {FACTS.map((f) => (
-          <div key={f.label} className="grid gap-2 border-t-2 border-ink py-6 md:grid-cols-12 md:gap-8">
-            <dt className="text-lg md:col-span-4">{f.label}</dt>
-            <dd className="tight text-2xl md:col-span-8 md:text-4xl">{f.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <Section title="Three proofs" note="Each one opens the story behind it">
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {PROOF.map((p) => (
+            <li key={p.value}>
+              <Link href={p.href} className="card block h-full p-4 transition-transform hover:-translate-y-0.5">
+                <span className="block text-3xl font-semibold tracking-[-0.03em] text-ink">{p.value}</span>
+                <span className="mt-1 block text-sm leading-normal">{p.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </PageShell>
   );
 }

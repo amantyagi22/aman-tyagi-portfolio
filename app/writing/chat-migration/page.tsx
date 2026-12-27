@@ -20,11 +20,11 @@ export default function ChatMigrationPost() {
   return (
     <PageShell>
       <PageHeader
-        crumb={{ label: "← Writing", href: "/writing" }}
+        crumb={{ label: "Writing", href: "/writing" }}
         title={post.title}
         lede="At Playo I moved the full messaging history of more than 600,000 users from CometChat to SendBird. The cutover took under 50 minutes, every message arrived intact, and nobody saw downtime. This is how, and why the rollback path mattered more than the migration."
       >
-        <p className="mt-4">
+        <p className="mt-3 text-sm text-mute">
           {post.draft ? "draft, not published" : post.date}
         </p>
       </PageHeader>

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Caveat, Inter } from "next/font/google";
 import "./globals.css";
 
-/* One variable family for everything, from condensed to very wide */
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"] });
+
+/* Sets the theme before the first paint, so dark visitors never see a flash */
+const THEME = `try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`;
 
 export const metadata: Metadata = {
   // sub-pages set a bare title ("Work") and the template adds the name
@@ -38,8 +37,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} h-full antialiased`}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${inter.variable} ${caveat.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
+      </head>
       <body className="min-h-full font-sans">
         {children}
       </body>
