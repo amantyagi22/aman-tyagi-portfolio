@@ -1,28 +1,30 @@
 # Aman Tyagi
 
-> AI & Backend Engineer in India (IST), open to remote. Senior Software Engineer at Delightree. Looking for SDE 2, AI engineer and backend engineer roles. Builds production RAG, LLM agents and multi-tenant backends on Node.js, TypeScript, Python, MongoDB and AWS.
+> AI and backend engineer in India, open to remote. Senior Software Engineer at Delightree. Looking for SDE 2, AI engineer and backend engineer roles. Builds production RAG, LLM agents and multi-tenant backends on Node.js, TypeScript, Python, MongoDB and AWS.
 
-## Pages
+The site is a single page: https://www.amantyagi.me/
 
-- [Home](https://www.amantyagi.me/): experience, incidents and stack
-- [For recruiters](https://www.amantyagi.me/recruiters): role, target roles, location, availability and top proof points
-- [Resume](https://www.amantyagi.me/resume): printable resume
-- [How I build](https://www.amantyagi.me/how-i-build): six rules for shipping LLM features
+## Work
 
-## Case studies
-
-- [AI Debugging Simulator](https://www.amantyagi.me/work/debugging-simulator): scores how you investigate a production incident, with AI coaching. Public: https://debugging-simulator.vercel.app, https://github.com/amantyagi22/debugging-simulator
-- [Launch-risk agent](https://www.amantyagi.me/work/launch-risk-agent): Python agent on a nightly EventBridge, Lambda and SQS pipeline that predicts late openings and ranks blockers with Bedrock LLMs. Under NDA, described generically.
-- [Multi-tenant RAG assistant](https://www.amantyagi.me/work/rag-assistant): Weaviate hybrid search, Bedrock, two layers of tenant isolation, citation confidence floors and Langfuse tracing. Under NDA, described generically.
+- Launch-risk agent (Delightree, under NDA): Python agent on a nightly EventBridge, Lambda and SQS pipeline that predicts late franchise openings and ranks blockers with Bedrock LLMs. 110+ tests, taken from own proof of concept to beta.
+- RAG assistant (Delightree, under NDA): Weaviate hybrid search, Bedrock, two layers of tenant isolation, citation confidence floors and Langfuse tracing.
+- AI Debugging Simulator (personal, public): scores how you investigate a production incident, with AI coaching. https://debugging-simulator.vercel.app, https://github.com/amantyagi22/debugging-simulator
 
 ## Experience
 
 - Delightree, Senior Software Engineer, June 2025 - present
 - Playo, Software Engineer, September 2024 - June 2025: leaderboard 4.5s to 50ms (90x); geospatial search 4s to under 1s; 600,000+ users migrated from CometChat to SendBird in under 50 minutes with zero downtime
 - Teal India, Software Engineer, February 2023 - August 2024: 350+ legal reports a day; sub-second live analytics on Socket.io
+- Earlier, 2022: founding engineer at Duckcart, DevOps intern at Recruit CRM
+
+## Education
+
+- B.Tech, Computer Science and Engineering, Dr. A.P.J. Abdul Kalam Technical University, 2019 - 2023
 
 ## Contact
 
 - Email: amantyagi2k@gmail.com
 - GitHub: https://github.com/amantyagi22
 - LinkedIn: https://www.linkedin.com/in/aman-tyagi-700a06190/
+- X: https://x.com/peacetyagi
+- Resume (PDF): https://www.amantyagi.me/Aman-Tyagi-Resume.pdf
