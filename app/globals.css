@@ -148,7 +148,7 @@
   }
 
   /* the signature: ink shows only where the pen line has passed */
-  .sign {
+  .sign .ink {
     mask: url("/signature.webp") center / 100% 100% no-repeat;
   }
   .sign polyline {

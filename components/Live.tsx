@@ -110,41 +110,87 @@ const STROKES: [number, string][] = [
   [44, "1128,396 1152,392"],
 ];
 const [SPEED, LIFT] = [2.2, 90]; // pen speed in image pixels per millisecond, and the pause when it lifts
-const PEN = STROKES.reduce<{ width: number; points: string; ms: number; wait: number }[]>((done, [width, points]) => {
+type Stroke = { width: number; points: string; at: number[][]; ms: number; wait: number };
+const PEN = STROKES.reduce<Stroke[]>((done, [width, points]) => {
   const at = points.split(" ").map((p) => p.split(",").map(Number));
   const long = at.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - at[i][0], y - at[i][1]), 0);
   const last = done.at(-1);
-  return [...done, { width, points, ms: Math.max(long / SPEED, 60), wait: last ? last.wait + last.ms + LIFT : 0 }];
+  return [...done, { width, points, at, ms: Math.max(long / SPEED, 60), wait: last ? last.wait + last.ms + LIFT : 0 }];
 }, []);
+const mix = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+
+const REST = [1250, 318]; // where the pen is put down when the signing is done
+const END = PEN.at(-1)!.wait + PEN.at(-1)!.ms;
+
+/* Where the pen's tip is, `ms` after it started: on a stroke, in the air
+   between two strokes, or on its way to rest once the last stroke is done. */
+function tip(ms: number) {
+  for (const [i, s] of PEN.entries()) {
+    if (ms < s.wait) return i ? mix(PEN[i - 1].at.at(-1)!, s.at[0], 1 - (s.wait - ms) / LIFT) : s.at[0];
+    if (ms > s.wait + s.ms) continue;
+    let left = ((ms - s.wait) / s.ms) * s.at.slice(1).reduce((sum, p, j) => sum + Math.hypot(p[0] - s.at[j][0], p[1] - s.at[j][1]), 0);
+    for (let j = 1; j < s.at.length; j++) {
+      const step = Math.hypot(s.at[j][0] - s.at[j - 1][0], s.at[j][1] - s.at[j - 1][1]);
+      if (left <= step) return mix(s.at[j - 1], s.at[j], left / step);
+      left -= step;
+    }
+  }
+  return mix(PEN.at(-1)!.at.at(-1)!, REST, Math.min((ms - END) / 250, 1));
+}
 
 export function Signature({ className = "" }: { className?: string }) {
   const box = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const el = box.current!;
-    const seen = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        el.dataset.on = "";
-        seen.disconnect();
-      },
-      { threshold: 0.6 },
-    );
-    seen.observe(el);
-    return () => seen.disconnect();
-  }, []);
-  // press to watch it being signed again
-  const again = () => {
+  const pen = useRef<SVGSVGElement>(null);
+  const frame = useRef(0);
+
+  // write it out: the ink is animated in CSS, the pen is moved here on the same clock
+  const sign = () => {
     const el = box.current!;
     delete el.dataset.on;
     void el.offsetWidth;
     el.dataset.on = "";
+    cancelAnimationFrame(frame.current);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const from = performance.now();
+    const move = (now: number) => {
+      const ms = still ? Infinity : now - from;
+      const at = still ? REST : tip(ms);
+      pen.current!.style.opacity = "1";
+      pen.current!.style.left = `${(at[0] / 1236) * 100}%`;
+      pen.current!.style.top = `${(at[1] / 544) * 100}%`;
+      if (ms < END + 250) frame.current = requestAnimationFrame(move);
+    };
+    frame.current = requestAnimationFrame(move);
   };
+
+  useEffect(() => {
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        sign();
+        seen.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    seen.observe(box.current!);
+    return () => {
+      seen.disconnect();
+      cancelAnimationFrame(frame.current);
+    };
+  }, []);
+
   return (
-    <button ref={box} type="button" onClick={again} aria-label="Aman Tyagi's signature. Press to sign again." className={`sign block aspect-[1236/544] cursor-pointer ${className}`}>
-      <svg viewBox="0 0 1236 544" className="size-full" fill="none" stroke="currentColor" strokeLinejoin="round" aria-hidden="true">
-        {PEN.map((p) => (
-          <polyline key={p.points} points={p.points} pathLength={1} strokeWidth={p.width} style={{ "--ms": `${p.ms.toFixed(0)}ms`, "--wait": `${p.wait.toFixed(0)}ms` } as React.CSSProperties} />
-        ))}
+    <button ref={box} type="button" onClick={sign} aria-label="Aman Tyagi's signature. Press to sign again." className={`sign relative block aspect-[1236/544] cursor-pointer ${className}`}>
+      <span className="ink block size-full">
+        <svg viewBox="0 0 1236 544" className="size-full" fill="none" stroke="currentColor" strokeLinejoin="round" aria-hidden="true">
+          {PEN.map((p) => (
+            <polyline key={p.points} points={p.points} pathLength={1} strokeWidth={p.width} style={{ "--ms": `${p.ms.toFixed(0)}ms`, "--wait": `${p.wait.toFixed(0)}ms` } as React.CSSProperties} />
+          ))}
+        </svg>
+      </span>
+      {/* the pen: its tip is the bottom left corner of this drawing */}
+      <svg ref={pen} viewBox="0 0 24 24" aria-hidden="true" className="pointer-events-none absolute size-8 -translate-x-[8%] -translate-y-[92%] text-muted opacity-0 transition-opacity duration-300" fill="var(--bg)" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5ZM15 5l4 4" />
       </svg>
     </button>
   );
