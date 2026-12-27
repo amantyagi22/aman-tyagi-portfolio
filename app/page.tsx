@@ -181,7 +181,7 @@ export default function Home() {
           {jobs.map((job, i) => (
             <details key={job.company} open className="rule">
               <summary className="flex items-center gap-3 p-4">
-                <span className="box size-12 border-line bg-white p-2">
+                <span className="box size-10 border-line bg-white p-1.5">
                   <Image src={job.logo} alt="" width={64} height={64} unoptimized className="size-full object-contain" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -199,7 +199,7 @@ export default function Home() {
                 </span>
                 <Icon name="chevron" className="chev mt-1 size-3.5 text-faint" />
               </summary>
-              <div className="pr-4 pb-5 pl-19 text-muted max-sm:pl-4">
+              <div className="pr-4 pb-5 pl-17 text-muted max-sm:pl-4">
                 <p>{job.about}</p>
                 <ul className="mt-3 list-disc space-y-1.5 pl-4 marker:text-faint">
                   {job.points.map((p) => <li key={p}>{p}</li>)}
