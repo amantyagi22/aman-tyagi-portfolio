@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Cover, Mark } from "@/components/Cover";
 import { Icon, type IconKey } from "@/components/Icon";
-import { Clock, Speak, Taglines, ThemeButton, Visitor } from "@/components/Live";
+import { Clock, Signature, Speak, Taglines, ThemeButton, Visitor } from "@/components/Live";
 import { Wordmark } from "@/components/Wordmark";
 import { jobs, links, skills, work, years } from "@/lib/data";
 import { jsonLd, personJsonLd } from "@/lib/seo";
@@ -312,7 +312,7 @@ export default function Home() {
             <p><a href={links.resume} {...out} className="link">Resume</a></p>
           </Spec>
           <Spec label="Approved by">
-            <p aria-hidden="true" className="-rotate-3 border-b border-line pt-3 pb-1 font-hand text-3xl leading-none text-accent">Aman T.</p>
+            <Signature className="-ml-2 w-36 text-accent" />
             <p className="font-sans text-sm font-medium tracking-wide uppercase">Aman Tyagi</p>
           </Spec>
         </dl>
