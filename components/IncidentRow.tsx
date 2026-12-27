@@ -1,14 +1,10 @@
 /* One postmortem. Native <details>, so it works without JS. */
 export function IncidentRow({
-  id,
   number,
-  open,
   incident: inc,
   children,
 }: {
-  id?: string;
   number: number;
-  open?: boolean;
   incident: {
     title: string;
     outcome: string;
@@ -19,8 +15,8 @@ export function IncidentRow({
   children?: React.ReactNode;
 }) {
   return (
-    <li id={id} className="border-t border-line first:border-t-0">
-      <details open={open} className="group">
+    <li className="border-t border-line first:border-t-0">
+      <details>
         <summary className="flex items-center gap-3 px-4 py-3.5 hover:bg-soft">
           <span className="w-4 shrink-0 text-sm text-mute tabular-nums">{number}</span>
           <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-4">

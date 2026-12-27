@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/Icon";
-import { fixEverything, loadOf, peek, setStorm, useSystem } from "@/lib/system";
+import { flipStorm, isStorm, useStorm } from "@/lib/storm";
 
 /* Everything that floats over the page: the top bar, the section list on wide
    screens and the dock. */
@@ -47,10 +47,8 @@ function flipTheme() {
 }
 
 export function TopBar() {
-  const { faults, sim } = useSystem();
+  const storm = useStorm();
   const dark = useDark();
-  const storm = faults.spike || faults.cache || faults.workers;
-  const load = Math.round(loadOf(sim) * 100);
   return (
     <header className="no-print pointer-events-none fixed inset-x-0 top-0 z-40">
       <div className="mx-auto flex h-13 max-w-[720px] items-center justify-between bg-linear-to-b from-panel from-65% to-transparent px-4 text-xs md:px-7 *:pointer-events-auto">
@@ -59,7 +57,7 @@ export function TopBar() {
             type="button"
             role="switch"
             aria-checked={storm}
-            onClick={() => setStorm(!storm)}
+            onClick={flipStorm}
             className="flex min-h-9 items-center gap-1.5"
           >
             <span className={`h-[18px] w-8 rounded-full p-0.5 transition-colors ${storm ? "bg-[#cf3a2b]" : "bg-[#8d8d96]"}`}>
@@ -67,14 +65,6 @@ export function TopBar() {
             </span>
             Storm
           </button>
-          <span className="relative flex w-24 justify-between max-[359px]:hidden overflow-hidden rounded-md bg-soft px-2 py-0.5">
-            <span
-              className="absolute inset-0 origin-left bg-ink/12"
-              style={{ transform: `scaleX(${load / 100})` }}
-            />
-            <span>Load</span>
-            <span className="tabular-nums">{load}%</span>
-          </span>
         </div>
         <div className="flex items-center gap-2">
           <span className="max-sm:hidden">India ·</span>
@@ -103,7 +93,6 @@ export function TopBar() {
 const SECTIONS = [
   ["top", "Overview"],
   ["work", "Work"],
-  ["live", "Live system"],
   ["fast", "Speed"],
   ["experience", "Experience"],
   ["incidents", "Hard ones"],
@@ -174,7 +163,7 @@ function startSea() {
   src.connect(low).connect(gain).connect(ctx.destination);
   src.start();
   const swell = () => {
-    const rough = peek().status === "down";
+    const rough = isStorm();
     const wave = 0.5 + 0.5 * Math.sin(ctx.currentTime * (rough ? 1.4 : 0.7));
     gain.gain.setTargetAtTime((rough ? 0.3 : 0.1) + wave * 0.12, ctx.currentTime, 0.5);
     low.frequency.setTargetAtTime((rough ? 1500 : 500) + wave * 400, ctx.currentTime, 0.5);
@@ -189,7 +178,7 @@ function startSea() {
 
 const DOCK = [
   { id: "top", label: "Home", icon: "home", covers: ["top"] },
-  { id: "work", label: "Work", icon: "work", covers: ["work", "live", "fast"] },
+  { id: "work", label: "Work", icon: "work", covers: ["work", "fast"] },
   { id: "experience", label: "Experience", icon: "commit", covers: ["experience", "incidents", "stack"] },
   { id: "contact", label: "Contact", icon: "mail", covers: ["contact"] },
 ];
@@ -197,21 +186,13 @@ const DOCK = [
 export function Dock() {
   const home = usePathname() === "/";
   const section = useSection();
-  const { status } = useSystem();
   const dark = useDark();
   const [sound, setSound] = useState(false);
   const stop = useRef<(() => void) | null>(null);
   useEffect(() => () => stop.current?.(), []);
-  const bad = status === "down" || status === "straining";
   return (
     <div className="no-print pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3">
       <nav aria-label="Main" className="card pointer-events-auto flex items-center gap-0.5 p-1 text-[0.8125rem] shadow-[var(--lift),0_12px_30px_-8px_rgb(0_0_0/0.25)]">
-        {bad ? (
-          <button type="button" onClick={fixEverything} className="btn btn-alarm pop mr-1">
-            <Icon name="wrench" />
-            Fix it
-          </button>
-        ) : null}
         {DOCK.map((d) => {
           const on = home ? d.covers.includes(section) : false;
           return (

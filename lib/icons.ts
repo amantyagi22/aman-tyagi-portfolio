@@ -29,7 +29,6 @@ export const STROKE = {
   copy: "M9 9h11v11H9zM5 15H4V4h11v1",
   check: "M5 12.5l4.5 4.5L19 7",
   branch: "M6 4v16M18 8a2 2 0 100-4 2 2 0 000 4zM18 8c0 5-12 3-12 8",
-  wrench: "M14.5 6.5a4 4 0 005 5L10 21l-4-4 8.5-10.5zM14.5 6.5L17 4",
   dist: "M12 3v6M12 9L5 15M12 9l7 6M3 15h4v4H3zM17 15h4v4h-4zM10 3h4v3h-4z",
   agg: "M4 20V10M10 20V4M16 20v-7M21 20H3",
   weaviate: "M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5",

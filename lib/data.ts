@@ -56,50 +56,6 @@ export const scaleFacts: { value: string; label: string }[] = [
   { value: "17", label: "GraphQL APIs behind one support desk, built from nothing" },
 ];
 
-/* What each failure in the simulation has to do with real work: shown under
-   the machine, and lit up while that failure is on. */
-export const realWork: {
-  fault: "spike" | "cache" | "workers" | "poison";
-  when: string;
-  where: string;
-  did: string;
-  href: string;
-  link: string;
-}[] = [
-  {
-    fault: "spike",
-    when: "Traffic spikes",
-    where: "Teal India",
-    did: "Live dashboards that stayed under a second as we added servers.",
-    href: "/#experience",
-    link: "See the role",
-  },
-  {
-    fault: "cache",
-    when: "The cache is gone",
-    where: "Playo",
-    did: "A leaderboard rebuilt its ranks on every load. I cached them: 4.5s to 50ms.",
-    href: "/#fast",
-    link: "Feel the difference",
-  },
-  {
-    fault: "workers",
-    when: "Workers fall behind",
-    where: "Delightree",
-    did: "I moved heavy analytics to background jobs, so users never wait on them.",
-    href: "/#experience",
-    link: "See the role",
-  },
-  {
-    fault: "poison",
-    when: "One job keeps failing",
-    where: "Delightree",
-    did: "In my launch-risk agent it gets set aside, so it can't sink the nightly run.",
-    href: "/work/launch-risk-agent",
-    link: "Read the case study",
-  },
-];
-
 export interface Incident {
   id: string;
   title: string;

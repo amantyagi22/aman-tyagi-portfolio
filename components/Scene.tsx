@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { peek } from "@/lib/system";
+import { isStorm } from "@/lib/storm";
 
-/* A lighthouse on a headland, painted by one fragment shader. It is the site's
-   status light: day in the light theme, night in the dark one, and a storm
-   rolls in when a visitor takes the system down. The still images underneath
+/* A lighthouse on a headland, painted by one fragment shader: day in the light
+   theme, night in the dark one, and a storm when the visitor asks for one. The still images underneath
    are frames of the same shader, for first paint and for no WebGL. */
 
 const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
@@ -155,8 +154,6 @@ void main(){
   gl_FragColor=vec4(c,1.);
 }`;
 
-const STORM: Record<string, number> = { down: 1, straining: 0.6, recovering: 0.4 };
-
 function paint(canvas: HTMLCanvasElement, dusk: number) {
   const gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power" });
   if (!gl) return;
@@ -183,7 +180,7 @@ function paint(canvas: HTMLCanvasElement, dusk: number) {
 
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const wantNight = () => (document.documentElement.dataset.theme === "dark" ? 1 : 0);
-  const wantStorm = () => STORM[peek().status] ?? 0;
+  const wantStorm = () => (isStorm() ? 1 : 0);
   let night = wantNight();
   let storm = wantStorm();
   let clock = 14;

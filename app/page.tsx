@@ -5,7 +5,6 @@ import {
   Fast,
   Hero,
   Incidents,
-  Live,
   SelectedWork,
   Stack,
 } from "@/components/Sections";
@@ -23,7 +22,6 @@ export default function Home() {
       <SectionNav />
       <Hero />
       <SelectedWork />
-      <Live />
       <Fast />
       <Career />
       <Incidents />

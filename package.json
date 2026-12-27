@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "test": "node --experimental-strip-types --test lib/*.test.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",

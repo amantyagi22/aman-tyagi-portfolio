@@ -1,13 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ToolTicker } from "@/components/Chrome";
 import { Cover } from "@/components/Cover";
 import { Experience } from "@/components/Experience";
 import { Icon } from "@/components/Icon";
 import { IncidentRow } from "@/components/IncidentRow";
-import { Mark } from "@/components/Mark";
 import { Actions, Section } from "@/components/Page";
+import { Race } from "@/components/Race";
 import { Scene } from "@/components/Scene";
-import { LiveSystem, Race, YourIncident } from "@/components/System";
 import { branchTitles, chapters, incidents, scaleFacts, treeNodes, yearsOfExperience } from "@/lib/data";
 import { projects } from "@/lib/work";
 import { getPost, posts } from "@/lib/writing";
@@ -41,13 +41,21 @@ export function Hero() {
       <Scene className="h-52 rounded-[14px] md:h-[264px]" />
       <div className="md:px-1">
         <div className="relative flex items-start justify-between">
-          <Mark className="-mt-12 ml-2 size-[108px] rounded-[26px] border-[3px] border-panel shadow-[var(--lift)]" />
+          <Image
+            src="/aman.webp"
+            alt="Pixel-art portrait of Aman Tyagi wearing headphones"
+            width={432}
+            height={432}
+            unoptimized
+            priority
+            className="relative -mt-12 ml-2 size-[108px] rounded-[26px] border-[3px] border-panel shadow-[var(--lift)]"
+          />
           <div aria-hidden="true" className="absolute top-12 left-[8.25rem] flex items-end gap-1.5 text-[var(--note)] max-[359px]:hidden sm:top-3">
             <svg viewBox="0 0 66 36" className="ink-draw w-14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
               <path pathLength="1" d="M64 31C44 34 34 24 40 14s16 1 6 9S16 26 4 9" />
               <path pathLength="1" d="M4 19 3 8l10 3" />
             </svg>
-            <span className="-rotate-4 font-hand text-xl leading-none whitespace-nowrap">I keep the light on</span>
+            <span className="-rotate-4 font-hand text-xl leading-none whitespace-nowrap">me, in pixels</span>
           </div>
           <span className="mt-4 flex items-center gap-1.5 rounded-[9px] px-2 py-1 text-xs shadow-[var(--lift)]">
             <span className="size-2 rounded-full bg-[#12b76a] ring-3 ring-[#12b76a]/25" />
@@ -129,14 +137,6 @@ export function SelectedWork() {
   );
 }
 
-export function Live() {
-  return (
-    <Section id="live" title="Live system" aside="Breakable on purpose">
-      <LiveSystem />
-    </Section>
-  );
-}
-
 const FACTS = [
   ...scaleFacts,
   { value: "90x", label: "faster leaderboard" },
@@ -192,7 +192,6 @@ export function Incidents() {
             </IncidentRow>
           );
         })}
-        <YourIncident number={incidents.length + 1} />
       </ol>
     </Section>
   );
