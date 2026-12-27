@@ -38,3 +38,23 @@ export function Clock() {
     </span>
   );
 }
+
+/* Which visitor you are. Counted once per browser tab session, so a reload
+   does not count twice. Shows a dash if the counter cannot be reached. */
+export function Visitor() {
+  const [count, setCount] = useState<number>();
+  useEffect(() => {
+    const seen = Number(sessionStorage.visitor);
+    if (seen) return void Promise.resolve().then(() => setCount(seen));
+    const stop = new AbortController();
+    fetch("/api/visits", { method: "POST", signal: stop.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(({ count }: { count: number }) => {
+        sessionStorage.visitor = String(count);
+        setCount(count);
+      })
+      .catch(() => {});
+    return () => stop.abort();
+  }, []);
+  return <span className="tabular-nums">{count ? count.toLocaleString("en-US") : "-"}</span>;
+}
