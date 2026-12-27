@@ -87,7 +87,7 @@
     inset: 1px auto 0 50%;
     width: 100vw;
     translate: -50%;
-    background: repeating-linear-gradient(315deg, color-mix(in srgb, var(--accent) 16%, var(--line)) 0 1px, transparent 1px 7px);
+    background: repeating-linear-gradient(315deg, color-mix(in srgb, var(--accent) 9%, var(--line)) 0 1px, transparent 1px 6px);
     pointer-events: none;
   }
 
@@ -99,9 +99,7 @@
     transition: color 150ms, background-color 150ms, border-color 150ms;
   }
   .box-soft {
-    border-color: var(--line);
-    background: var(--wash);
-    color: var(--accent);
+    border-color: color-mix(in srgb, var(--fg) 75%, transparent);
   }
   .tag {
     border: 1px solid var(--line);
@@ -137,11 +135,17 @@
     transition: opacity 120ms;
   }
   .cover[data-pressed] .top {
-    translate: 0 20px;
+    translate: 0 27px;
     transition-duration: 70ms;
   }
   .cover[data-pressed] .wall {
     opacity: 0;
+  }
+
+  /* the line under the name changes every few seconds */
+  .flip {
+    display: inline-block;
+    animation: flip 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   details::details-content {
@@ -168,6 +172,10 @@
   details[open] .chev {
     rotate: 0deg;
   }
+}
+
+@keyframes flip {
+  from { opacity: 0; translate: 0 0.5em; filter: blur(4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

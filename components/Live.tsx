@@ -60,3 +60,32 @@ export function Visitor() {
   }, []);
   return <span className="tabular-nums">{count ? count.toLocaleString("en-US") : "-"}</span>;
 }
+
+/* Says the name out loud, with the browser's own voice */
+export function Speak({ text }: { text: string }) {
+  const say = () => {
+    if (!("speechSynthesis" in window)) return;
+    const line = new SpeechSynthesisUtterance(text);
+    line.lang = "en-IN";
+    line.rate = 0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(line);
+  };
+  return (
+    <button type="button" onClick={say} aria-label={`Hear how to say ${text}`} className="pointer-events-auto flex-none text-faint transition-colors hover:text-fg active:scale-90">
+      <Icon name="volume" className="size-[18px]" />
+    </button>
+  );
+}
+
+/* One line at a time, swapped every few seconds. Stays on the first for
+   people who have asked for less motion. */
+export function Taglines({ lines }: { lines: string[] }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setI((n) => (n + 1) % lines.length), 3200);
+    return () => clearInterval(id);
+  }, [lines.length]);
+  return <span key={i} className="flip">{lines[i]}</span>;
+}

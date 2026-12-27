@@ -15,7 +15,7 @@ const WORD = A.map((row, i) => row + "0" + T[i]);
 const [ROWS, COLS] = [WORD.length, WORD[0].length];
 const filled = (x: number, y: number) => WORD[x]?.[COLS - 1 - y] === "1";
 
-const [U, H, OX, OY] = [36, 0.55, 420, 54];
+const [U, H, OX, OY] = [50, 0.55, 438, 62];
 const at = (x: number, y: number, z = H) => `${(OX + (x - y) * U * 0.866).toFixed(1)},${(OY + (x + y) * U * 0.5 - z * U).toFixed(1)}`;
 const line = (a: string, b: string) => `M${a}L${b}`;
 
@@ -94,10 +94,9 @@ export function Cover() {
   return (
     <svg
       ref={svg}
-      viewBox="0 0 748 400"
-      preserveAspectRatio="xMidYMin meet"
+      viewBox="0 0 748 396"
       aria-hidden="true"
-      className="cover absolute inset-0 size-full cursor-pointer touch-manipulation select-none"
+      className="cover relative block h-auto w-full cursor-pointer touch-manipulation overflow-visible select-none"
       fill="none"
       strokeWidth="1"
       onPointerDown={() => press(true)}
@@ -106,16 +105,16 @@ export function Cover() {
       onPointerCancel={() => press(false)}
     >
       <defs>
-        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-          <path d="M0 0V5" stroke="var(--accent)" strokeOpacity="0.38" />
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <path d="M0 0V7" stroke="var(--accent)" strokeOpacity="0.4" />
         </pattern>
-        <radialGradient ref={spot} id="spot" gradientUnits="userSpaceOnUse" cx="520" cy="130" r="170">
+        <radialGradient ref={spot} id="spot" gradientUnits="userSpaceOnUse" cx="560" cy="130" r="200">
           <stop stopColor="var(--accent)" />
           <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
       </defs>
       {/* construction lines, left in as a draughtsman would */}
-      <path d={line(at(-3, COLS, 0), at(9, COLS, 0)) + line(at(0, -3, 0), at(0, 12, 0)) + line(at(ROWS, -3, 0), at(ROWS, 11, 0))} stroke="var(--line)" strokeDasharray="3 4" />
+      <path d={line(at(-9, COLS, 0), at(16, COLS, 0)) + line(at(0, -9, 0), at(0, 18, 0)) + line(at(ROWS, -9, 0), at(ROWS, 16, 0))} stroke="var(--line)" strokeDasharray="3 4" />
       {/* the width of the sheet */}
       <g stroke="var(--faint)">
         <path className="max-sm:hidden" d="M0 18H352M396 18H748M0 12V24M748 12V24M0 18l7-3v6ZM748 18l-7-3v6Z" />

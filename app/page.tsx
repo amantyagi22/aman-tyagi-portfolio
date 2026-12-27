@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Cover, Mark } from "@/components/Cover";
 import { Icon, type IconKey } from "@/components/Icon";
-import { Clock, ThemeButton, Visitor } from "@/components/Live";
+import { Clock, Speak, Taglines, ThemeButton, Visitor } from "@/components/Live";
 import { Wordmark } from "@/components/Wordmark";
 import { jobs, links, numbers, skills, work, years } from "@/lib/data";
 import { jsonLd, personJsonLd } from "@/lib/seo";
@@ -55,6 +55,8 @@ function Spec({ label, children, className = "" }: { label: string; children: Re
   );
 }
 
+const TAGLINES = ["AI agents and the backends under them.", "Senior Software Engineer.", "From proof of concept to production.", "Zero-downtime migrations."];
+
 const REACH = [
   { label: "X", icon: "x", href: links.x },
   { label: "GitHub", icon: "github", href: links.github },
@@ -82,34 +84,38 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="rule relative h-[clamp(264px,53.5vw,400px)]">
+        <section className="rule relative [overflow-y:clip]">
+          <div aria-hidden="true" className="rule absolute inset-x-0 bottom-40 max-sm:hidden" />
           <Cover />
           <Note side="right" className="top-[45%]">follows your cursor,<br />press for a click</Note>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end">
-            <div className="relative flex-none">
+          <div className="pointer-events-none relative flex items-end">
+            <div className="relative flex-none sm:-mt-19">
               <span className="block size-28 overflow-hidden rounded-full border border-fg/70 bg-bg sm:size-40">
-                <Image src="/aman-line.webp" alt="Line drawing of Aman Tyagi wearing headphones, on graph paper" width={432} height={432} unoptimized priority className="size-full mix-blend-multiply dark:mix-blend-screen dark:invert" />
+                <Image src="/aman-line.webp" alt="Line drawing of Aman Tyagi wearing headphones" width={480} height={480} unoptimized priority className="size-full mix-blend-multiply dark:mix-blend-screen dark:invert" />
               </span>
               <p aria-hidden="true" className="absolute inset-y-0 right-full mr-4 flex w-4 items-center justify-center border-y border-faint font-mono text-[10px] text-faint max-xl:hidden">
                 <span className="absolute inset-y-0 left-1/2 w-px bg-faint" />
                 <span className="relative -rotate-90 bg-bg px-1">Ø160</span>
               </p>
             </div>
-            <div className="min-w-0 flex-1 bg-bg/80">
+            <div className="min-w-0 flex-1">
               <h1 className="flex items-center gap-2 border-t border-line px-4 py-1 text-[1.75rem] leading-tight font-semibold tracking-tight whitespace-nowrap max-[360px]:text-2xl sm:text-3xl">
                 Aman Tyagi
                 <span role="img" aria-label="Verified" className="flex-none text-[#1d8cf0]">
                   <Icon name="verified" className="size-5" />
                 </span>
+                <Speak text="Aman Tyagi" />
               </h1>
-              <p className="border-t border-line px-4 py-2 font-mono text-[13px] text-muted">AI agents, and the backends that keep them standing.</p>
+              <p className="min-h-[58px] border-t border-line px-4 py-2 font-mono text-[13px] text-muted sm:min-h-0">
+                <Taglines lines={TAGLINES} />
+              </p>
             </div>
           </div>
         </section>
         <Hatch />
 
-        <section className="rule relative p-4">
-          <ul className="grid gap-x-6 gap-y-2.5 font-mono text-[13px] sm:grid-cols-2">
+        <section className="rule relative">
+          <ul className="relative grid gap-x-8 gap-y-2.5 p-4 font-mono text-[13px] sm:grid-cols-2 sm:before:absolute sm:before:inset-y-0 sm:before:left-1/2 sm:before:border-l sm:before:border-dashed sm:before:border-line">
             <Fact icon="code">Senior Software Engineer <span className="font-medium text-accent">@Delightree</span></Fact>
             <Fact icon="clock"><Clock /></Fact>
             <Fact icon="pin">Bangalore, India</Fact>
