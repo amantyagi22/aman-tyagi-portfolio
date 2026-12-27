@@ -58,9 +58,6 @@ function Spec({ label, children, className = "" }: { label: string; children: Re
   );
 }
 
-const VERIFIED =
-  "M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z";
-
 const REACH = [
   { label: "X", icon: "x", href: links.x },
   { label: "GitHub", icon: "github", href: links.github },
@@ -102,9 +99,9 @@ export default function Home() {
             <div className="min-w-0 flex-1 bg-bg/80">
               <h1 className="flex items-center gap-2 border-t border-line px-4 py-1 text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-3xl">
                 Aman Tyagi
-                <svg viewBox="0 0 24 24" role="img" aria-label="Verified" className="size-5 flex-none text-[#1d8cf0]" fill="currentColor">
-                  <path d={VERIFIED} />
-                </svg>
+                <span role="img" aria-label="Verified" className="flex-none text-[#1d8cf0]">
+                  <Icon name="verified" className="size-5" />
+                </span>
               </h1>
               <p className="border-t border-line px-4 py-2 font-mono text-[13px] text-muted">AI agents, and the backends that keep them standing.</p>
             </div>
