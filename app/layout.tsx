@@ -8,7 +8,7 @@ const hand = Caveat({ variable: "--font-caveat", subsets: ["latin"] });
 
 const title = "Aman Tyagi - AI and Backend Engineer";
 const description =
-  "Senior Software Engineer building AI agents, RAG systems and the backends they run on. 600,000+ users migrated with zero downtime, a 90x faster leaderboard.";
+  "Senior Software Engineer building AI agents, RAG systems and the backends they run on. 600,000+ users migrated with zero downtime, a 93% faster leaderboard.";
 
 export const metadata: Metadata = {
   title,

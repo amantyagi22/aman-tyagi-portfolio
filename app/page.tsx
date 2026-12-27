@@ -55,7 +55,7 @@ function Spec({ label, children, className = "" }: { label: string; children: Re
   );
 }
 
-const TAGLINES = ["AI agents and the backends under them.", "I make slow things fast.", "4.5 seconds, now 50 milliseconds.", "600,000 users moved. Nobody noticed.", "Proof of concept to production."];
+const TAGLINES = ["AI agents and the backends under them.", "I make slow things fast.", "3 seconds, now 200 milliseconds.", "600,000 users moved. Nobody noticed.", "Proof of concept to production."];
 
 /* The career as a ruler: every job a hatched length, drawn to scale in months */
 const month = (ym: string) => (ym ? Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5)) - 1 : new Date().getFullYear() * 12 + new Date().getMonth());
@@ -146,7 +146,7 @@ export default function Home() {
           <ul className="relative grid gap-x-8 gap-y-2.5 p-4 font-mono text-[13px] sm:grid-cols-2 sm:before:absolute sm:before:inset-y-0 sm:before:left-1/2 sm:before:border-l sm:before:border-dashed sm:before:border-line">
             <Fact icon="code">Senior Software Engineer <span className="font-medium text-accent">@Delightree</span></Fact>
             <Fact icon="clock"><Clock /></Fact>
-            <Fact icon="pin">Bangalore, India</Fact>
+            <Fact icon="pin">Gurgaon, India</Fact>
             <Fact icon="mail"><a href={`mailto:${links.email}`} className="link break-all">{links.email}</a></Fact>
           </ul>
         </section>
@@ -265,7 +265,7 @@ export default function Home() {
           <div className="rule flex flex-wrap items-baseline justify-between gap-x-4 p-4">
             <p>
               <span className="font-medium">B.Tech, Computer Science and Engineering</span>
-              <span className="block text-muted">Dr. A.P.J. Abdul Kalam Technical University. GPA 8.23.</span>
+              <span className="block text-muted">Ajay Kumar Garg Engineering College, AKTU. GPA 8.23.</span>
             </p>
             <p className="font-mono text-[13px] text-muted">2019 - 2023</p>
           </div>
@@ -302,7 +302,7 @@ export default function Home() {
               <span className="mr-2 inline-block size-1.5 rounded-full bg-[#2fa36b] align-middle" />
               Open to offers
             </p>
-            <p className="text-muted">Bangalore, India. Remote is fine.</p>
+            <p className="text-muted">Gurgaon, India. Remote is fine.</p>
           </Spec>
           <Spec label="Social">
             <p><a href={links.x} {...out} className="link">X</a></p>
