@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Cover, Mark } from "@/components/Cover";
 import { Icon, type IconKey } from "@/components/Icon";
-import { Clock, Signature, Speak, Taglines, ThemeButton, Visitor } from "@/components/Live";
+import { Clock, Face, Signature, Speak, Taglines, ThemeButton, Visitor } from "@/components/Live";
 import { jobs, links, skills, work, years } from "@/lib/data";
 import { jsonLd, personJsonLd } from "@/lib/seo";
 
@@ -117,10 +117,7 @@ export default function Home() {
           <Note side="right" className="top-[45%]">follows your cursor,<br />press for a click</Note>
           <div className="pointer-events-none relative flex items-end">
             <div className="relative flex-none sm:-mt-19">
-              <span className="block size-28 overflow-hidden rounded-full border border-fg/70 bg-bg sm:size-40 dark:border-line">
-                <Image src="/aman-line.webp" alt="Line drawing of Aman Tyagi wearing headphones" width={480} height={480} unoptimized priority className="size-full mix-blend-multiply dark:hidden" />
-                <Image src="/aman-dark.webp" alt="Drawing of Aman Tyagi wearing headphones" width={480} height={480} unoptimized className="hidden size-full dark:block" />
-              </span>
+              <Face />
               <p aria-hidden="true" className="absolute inset-y-0 right-full mr-4 flex w-4 items-center justify-center border-y border-faint font-mono text-[10px] text-faint max-xl:hidden">
                 <span className="absolute inset-y-0 left-1/2 w-px bg-faint" />
                 <span className="relative -rotate-90 bg-bg px-1">Ø160</span>
